@@ -1,0 +1,28 @@
+{% import "april::ui" as april %}
+{% call april.sidebar_layout(attrs={"class": "min-h-[620px] border rounded-lg overflow-hidden"}) %}
+{% set header_1 %}
+            <span class="font-semibold px-2">Acme Inc</span>
+        {% endset %}
+{% set content_1 %}
+            {% call april.sidebar_group() %}
+{% call april.sidebar_group_content() %}
+{% call april.sidebar_menu() %}
+{% call april.sidebar_menu_item() %}
+{% call april.sidebar_menu_button_link(active=true, attrs={"href": "#"}) %}
+<svg  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/>
+  <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>
+</svg>
+                                <span>Inbox</span>
+{% endcall %}
+{% endcall %}
+{% endcall %}
+{% endcall %}
+{% endcall %}
+        {% endset %}
+{{ april.sidebar(variant="floating", collapsible="icon", header=header_1, content=content_1) }}
+    {% call april.sidebar_inset(attrs={"class": "p-4"}) %}
+{{ april.sidebar_trigger() }}
+        <p class="mt-4 text-sm text-muted-foreground">The floating variant rounds the panel and adds a border.</p>
+{% endcall %}
+{% endcall %}

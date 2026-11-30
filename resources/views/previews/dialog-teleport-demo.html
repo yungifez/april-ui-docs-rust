@@ -1,0 +1,29 @@
+{% import "april::ui" as april %}
+{% set trigger_1 %}
+        {% call april.button(variant="outline") %}
+Edit Profile
+{% endcall %}
+    {% endset %}
+{% set content_1 %}
+        {{ april.dialog_header(title="Edit profile", description="Make changes to your profile here. Click save when you're done.") }}
+        <div class="grid gap-4 py-4">
+            <div class="grid grid-cols-4 items-center gap-4">
+                {% call april.label(attrs={"for": "name-3", "class": "text-right"}) %}
+Name
+{% endcall %}
+                {{ april.input(attrs={"id": "name-3", "value": "Pedro Duarte", "class": "col-span-3"}) }}
+            </div>
+            <div class="grid grid-cols-4 items-center gap-4">
+                {% call april.label(attrs={"class": "text-right", "for": "username-3", "class": "text-right"}) %}
+Username
+{% endcall %}
+                {{ april.input(attrs={"class": "col-span-3", "id": "username-3", "value": "@peduarte"}) }}
+            </div>
+        </div>
+        {% call april.dialog_footer() %}
+{% call april.button(attrs={"class": "justify-center"}) %}
+Save changes
+{% endcall %}
+{% endcall %}
+    {% endset %}
+{{ april.dialog(attrs={"dismissable": true, "x-teleport": "body"}, trigger=trigger_1, content=content_1, content_attrs={"class": "sm:max-w-[425px]"}) }}

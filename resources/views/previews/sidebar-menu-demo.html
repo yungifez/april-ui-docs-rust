@@ -1,0 +1,48 @@
+{% import "april::ui" as april %}
+{% set content_1 %}
+        {% call april.sidebar_group() %}
+{% call april.sidebar_group_label() %}
+Projects
+{% endcall %}
+            {% call april.sidebar_group_action() %}
++
+{% endcall %}
+            {% call april.sidebar_group_content() %}
+{% call april.sidebar_menu() %}
+{% call april.sidebar_menu_item() %}
+{% call april.sidebar_menu_button_link(active=true, attrs={"href": "#"}) %}
+Design system
+{% endcall %}
+                        {% call april.sidebar_menu_badge() %}
+24
+{% endcall %}
+{% endcall %}
+                    {% call april.sidebar_menu_item() %}
+{% call april.sidebar_menu_button_link(attrs={"href": "#"}) %}
+Marketing site
+{% endcall %}
+                        {% call april.sidebar_menu_action(showOnHover=true) %}
+...
+{% endcall %}
+                        {% call april.sidebar_menu_sub() %}
+{% call april.sidebar_menu_sub_item() %}
+{% call april.sidebar_menu_sub_button(attrs={"href": "#"}) %}
+Landing page
+{% endcall %}
+{% endcall %}
+                            {% call april.sidebar_menu_sub_item() %}
+{% call april.sidebar_menu_sub_button(active=true, attrs={"href": "#"}) %}
+Pricing
+{% endcall %}
+{% endcall %}
+{% endcall %}
+{% endcall %}
+                    {{ april.sidebar_separator() }}
+                    {% call april.sidebar_menu_item() %}
+{{ april.sidebar_menu_skeleton(showIcon=true) }}
+{% endcall %}
+{% endcall %}
+{% endcall %}
+{% endcall %}
+    {% endset %}
+{{ april.sidebar(collapsible="none", attrs={"class": "w-64 border rounded-lg"}, content=content_1) }}

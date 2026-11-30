@@ -1,0 +1,52 @@
+{% extends "docs::layout" %}
+{% import "april::ui" as april %}
+{% import "docs::helpers" as docs %}
+{% block content %}
+{% raw %}<h2>How Theming works</h2>
+<p>For now, theming works only using CSS variables, as shown below</p>
+{% endraw %}{{ docs.code_block("block-176") }}{% raw %}
+<hr>
+<h3>Convention</h3>
+<p>We use a simple <code>background</code> and <code>foreground</code> convention for colors. The <code>background</code> variable is used for the background color of the component and the <code>foreground</code> variable is used for the text color.</p>
+{% endraw %}{% set callout_content %}{% raw %}<p>The <code>background</code> suffix is omitted when the variable is used for the background color of the component.</p>
+{% endraw %}{% endset %}{{ april.alert(description=callout_content, attrs={'class':'my-2'}) }}{% raw %}
+<p>April UI ships with a moss and warm clay palette by default. The default light theme uses soft green surfaces, while the dark theme uses layered forest tones. You can replace any semantic token in your application's CSS after importing April UI.</p>
+<p>Given the following CSS variables:</p>
+{% endraw %}{{ docs.code_block("block-177") }}{% raw %}
+<p>The <code>background</code> color of the following component will be <code>hsl(var(--primary))</code> and the <code>foreground</code> color will be <code>hsl(var(--primary-foreground))</code>.</p>
+{% endraw %}{{ docs.code_block("block-178") }}{% raw %}
+{% endraw %}{% set callout_content %}{% raw %}<p><strong>CSS variables must be defined without color space function</strong>. See the <a href="https://tailwindcss.com/docs/customizing-colors#using-css-variables">Tailwind CSS documentation</a> for more information.</p>
+{% endraw %}{% endset %}{{ april.alert(description=callout_content, attrs={'class':'my-2'}) }}{% raw %}
+<h3>List of variables</h3>
+<p>Here's the list of variables available for customization:</p>
+<Steps>
+{% endraw %}{{ docs.code_block("block-179") }}{% raw %}
+{% endraw %}{{ docs.code_block("block-180") }}{% raw %}
+{% endraw %}{{ docs.code_block("block-181") }}{% raw %}
+{% endraw %}{{ docs.code_block("block-182") }}{% raw %}
+{% endraw %}{{ docs.code_block("block-183") }}{% raw %}
+{% endraw %}{{ docs.code_block("block-184") }}{% raw %}
+{% endraw %}{{ docs.code_block("block-185") }}{% raw %}
+{% endraw %}{{ docs.code_block("block-186") }}{% raw %}
+{% endraw %}{{ docs.code_block("block-187") }}{% raw %}
+{% endraw %}{{ docs.code_block("block-188") }}{% raw %}
+{% endraw %}{{ docs.code_block("block-189") }}{% raw %}
+{% endraw %}{{ docs.code_block("block-190") }}{% raw %}
+{% endraw %}{{ docs.code_block("block-191") }}{% raw %}
+{% endraw %}{{ docs.code_block("block-192") }}{% raw %}
+</Steps>
+<h3>Adding new colors</h3>
+<p>To add new colors, define the channels and then map them in your <code>@theme</code> block. Both live in your CSS file.</p>
+{% endraw %}{{ docs.code_block("block-193") }}{% raw %}
+<h3>Other color formats</h3>
+<p>ShadCN recommends using <a href="https://www.smashingmagazine.com/2021/07/hsl-colors-css/">HSL colors</a> for theming but you can also use other color formats if you prefer.</p>
+<p>See the <a href="https://tailwindcss.com/docs/customizing-colors#using-css-variables">Tailwind CSS documentation</a> for more information on using <code>rgb</code>, <code>rgba</code> or <code>hsl</code> colors.</p>
+<h2>Component overrides</h2>
+<p>Use semantic tokens first. If a component needs a product-specific change, copy its template from the package’s <code>resources/views</code> directory into your application’s <code>resources/views/vendor/april</code> directory, then edit that copy:</p>
+{% endraw %}{{ docs.code_block("block-194") }}{% raw %}
+<p>April components also expose <code>data-slot</code> attributes on their internal elements. Use these selectors for small visual
+adjustments without replacing a component:</p>
+{% endraw %}{{ docs.code_block("block-195") }}{% raw %}
+<p>The package merges component classes with passed classes. The Rust <code>tw_merge</code> crate resolves conflicting Tailwind utilities. Custom PHP <code>tailwind_merge</code> configuration is not available.</p>
+{% endraw %}
+{% endblock %}

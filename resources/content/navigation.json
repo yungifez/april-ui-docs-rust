@@ -1,0 +1,221 @@
+[
+  {
+    "label": "Getting Started",
+    "links": [
+      {
+        "text": "introduction",
+        "href": "/docs/1.x/"
+      },
+      {
+        "text": "installation",
+        "href": "/docs/1.x/installation"
+      },
+      {
+        "text": "starter kits",
+        "href": "/docs/1.x/starter-kits"
+      },
+      {
+        "text": "examples",
+        "href": "https://aprilui.dev/examples"
+      },
+      {
+        "text": "customize",
+        "href": "https://aprilui.dev/customize"
+      },
+      {
+        "text": "theming",
+        "href": "/docs/1.x/theming"
+      },
+      {
+        "text": "data attributes",
+        "href": "/docs/1.x/data-attributes"
+      }
+    ]
+  },
+  {
+    "label": "Components",
+    "links": [
+      {
+        "text": "Accordion",
+        "href": "/docs/1.x/components/accordion"
+      },
+      {
+        "text": "Alert",
+        "href": "/docs/1.x/components/alert"
+      },
+      {
+        "text": "Alert Dialog",
+        "href": "/docs/1.x/components/alert-dialog"
+      },
+      {
+        "text": "Aspect Ratio",
+        "href": "/docs/1.x/components/aspect-ratio"
+      },
+      {
+        "text": "Attachment",
+        "href": "/docs/1.x/components/attachment"
+      },
+      {
+        "text": "Avatar",
+        "href": "/docs/1.x/components/avatar"
+      },
+      {
+        "text": "Badge",
+        "href": "/docs/1.x/components/badge"
+      },
+      {
+        "text": "Banner",
+        "href": "/docs/1.x/components/banner"
+      },
+      {
+        "text": "Breadcrumb",
+        "href": "/docs/1.x/components/breadcrumb"
+      },
+      {
+        "text": "Bubble",
+        "href": "/docs/1.x/components/bubble"
+      },
+      {
+        "text": "Button",
+        "href": "/docs/1.x/components/button"
+      },
+      {
+        "text": "Button Group",
+        "href": "/docs/1.x/components/button-group"
+      },
+      {
+        "text": "Calendar",
+        "href": "/docs/1.x/components/calendar"
+      },
+      {
+        "text": "Card",
+        "href": "/docs/1.x/components/card"
+      },
+      {
+        "text": "Carousel",
+        "href": "/docs/1.x/components/carousel"
+      },
+      {
+        "text": "Chart",
+        "href": "/docs/1.x/components/chart"
+      },
+      {
+        "text": "Checkbox",
+        "href": "/docs/1.x/components/checkbox"
+      },
+      {
+        "text": "Command",
+        "href": "/docs/1.x/components/command"
+      },
+      {
+        "text": "Collapsible",
+        "href": "/docs/1.x/components/collapsible"
+      },
+      {
+        "text": "Combobox",
+        "href": "/docs/1.x/components/combobox"
+      },
+      {
+        "text": "Context Menu",
+        "href": "/docs/1.x/components/context-menu"
+      },
+      {
+        "text": "Data Table",
+        "href": "/docs/1.x/components/data-table"
+      },
+      {
+        "text": "Date Picker",
+        "href": "/docs/1.x/components/date-picker"
+      },
+      {
+        "text": "Dialog",
+        "href": "/docs/1.x/components/dialog"
+      },
+      {
+        "text": "Dropdown Menu",
+        "href": "/docs/1.x/components/dropdown-menu"
+      },
+      {
+        "text": "Editor",
+        "href": "/docs/1.x/components/editor"
+      },
+      {
+        "text": "Input",
+        "href": "/docs/1.x/components/input"
+      },
+      {
+        "text": "Input Group",
+        "href": "/docs/1.x/components/input-group"
+      },
+      {
+        "text": "Label",
+        "href": "/docs/1.x/components/label"
+      },
+      {
+        "text": "Loading Spinner",
+        "href": "/docs/1.x/components/loading-spinner"
+      },
+      {
+        "text": "Native Select",
+        "href": "/docs/1.x/components/native-select"
+      },
+      {
+        "text": "Popover",
+        "href": "/docs/1.x/components/popover"
+      },
+      {
+        "text": "Select",
+        "href": "/docs/1.x/components/select"
+      },
+      {
+        "text": "Separator",
+        "href": "/docs/1.x/components/separator"
+      },
+      {
+        "text": "Sheet",
+        "href": "/docs/1.x/components/sheet"
+      },
+      {
+        "text": "Sidebar",
+        "href": "/docs/1.x/components/sidebar"
+      },
+      {
+        "text": "Skeleton",
+        "href": "/docs/1.x/components/skeleton"
+      },
+      {
+        "text": "Slider",
+        "href": "/docs/1.x/components/slider"
+      },
+      {
+        "text": "Steps",
+        "href": "/docs/1.x/components/steps"
+      },
+      {
+        "text": "Switch",
+        "href": "/docs/1.x/components/switch"
+      },
+      {
+        "text": "Tabs",
+        "href": "/docs/1.x/components/tabs"
+      },
+      {
+        "text": "Textarea",
+        "href": "/docs/1.x/components/textarea"
+      },
+      {
+        "text": "Tooltip",
+        "href": "/docs/1.x/components/tooltip"
+      }
+    ]
+  },
+  {
+    "label": "Patterns",
+    "links": [
+      {
+        "text": "Blocks",
+        "href": "https://aprilui.dev/blocks"
+      }
+    ]
+  }
+]

@@ -1,0 +1,16 @@
+{% import "april::ui" as april %}
+{% for group in groups %}
+{% set label_1 %}{{ april.sidebar_group_label(group.label) }}{% endset %}
+{% set content_1 %}
+{% call april.sidebar_group_content() %}
+{% call april.sidebar_menu() %}
+{% for link in group.links %}
+{% call april.sidebar_menu_item() %}
+{% call april.sidebar_menu_button_link(active=link.href|trim('/') == current_path|trim('/'), attrs={'class':'no-underline', 'href':link.href, 'data-current-classes':'bg-sidebar-accent font-medium text-sidebar-accent-foreground'}) %}<span class="capitalize">{{ link.text }}</span>{% endcall %}
+{% endcall %}
+{% endfor %}
+{% endcall %}
+{% endcall %}
+{% endset %}
+{% call april.sidebar_group() %}{{ label_1 }}{{ content_1 }}{% endcall %}
+{% endfor %}

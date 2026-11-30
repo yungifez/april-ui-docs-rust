@@ -1,0 +1,32 @@
+{% import "april::ui" as april %}
+<div class="grid gap-8 lg:grid-cols-2">
+    <div class="space-y-3">
+        <p class="text-sm font-medium">Horizontal, looping</p>
+        {% call april.carousel(attrs={"class": "mx-auto w-full max-w-md rounded-lg border p-2"}) %}
+{% call april.carousel_item() %}
+<div class="flex aspect-video items-center justify-center rounded-md bg-primary p-6 text-2xl font-semibold text-primary-foreground">First slide</div>
+{% endcall %}
+            {% call april.carousel_item() %}
+<div class="flex aspect-video items-center justify-center rounded-md bg-secondary p-6 text-2xl font-semibold text-secondary-foreground">Second slide</div>
+{% endcall %}
+            {% call april.carousel_item() %}
+<div class="flex aspect-video items-center justify-center rounded-md bg-muted p-6 text-2xl font-semibold">Third slide</div>
+{% endcall %}
+{% endcall %}
+    </div>
+
+    <div class="space-y-3">
+        <p class="text-sm font-medium">Vertical, bounded</p>
+        {% call april.carousel(orientation="vertical", looping=false, attrs={"class": "mx-auto h-64 w-full max-w-md rounded-lg border p-2"}) %}
+{% call april.carousel_item() %}
+<div class="flex h-60 items-center justify-center rounded-md bg-muted p-6 text-lg font-semibold">Top</div>
+{% endcall %}
+            {% call april.carousel_item() %}
+<div class="flex h-60 items-center justify-center rounded-md bg-secondary p-6 text-lg font-semibold text-secondary-foreground">Middle</div>
+{% endcall %}
+            {% call april.carousel_item() %}
+<div class="flex h-60 items-center justify-center rounded-md bg-primary p-6 text-lg font-semibold text-primary-foreground">Bottom</div>
+{% endcall %}
+{% endcall %}
+    </div>
+</div>

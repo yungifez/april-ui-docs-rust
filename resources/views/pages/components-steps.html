@@ -1,0 +1,20 @@
+{% extends "docs::layout" %}
+{% import "april::ui" as april %}
+{% import "docs::helpers" as docs %}
+{% block content %}
+{{ docs.preview("steps-demo") }}{% raw %}
+<h2>Usage</h2>
+<p>Pass an array of steps and the active step to the component. Numeric values are used by default to derive the state:
+steps before the active step are completed, the active step is highlighted, and later steps are inactive.</p>
+{% endraw %}{{ docs.code_block("block-136") }}{% raw %}
+<h2>Step data</h2>
+<p>Each step accepts a <code>value</code>, <code>label</code>, optional <code>description</code>, and optional <code>href</code>. A completed step with an <code>href</code> is rendered as a link.
+Use <code>state</code> when the state does not follow the numeric order. Supported values are <code>completed</code>, <code>active</code>, and <code>inactive</code>.</p>
+<h2>Vertical steps</h2>
+<p>Set <code>orientation</code> to <code>vertical</code> for a stacked layout. This works well when each step has a description or when the available width is limited.</p>
+{% endraw %}{{ docs.preview("steps-vertical-demo") }}{% raw %}
+{% endraw %}{{ docs.code_block("block-137") }}{% raw %}
+<h2>Overriding Views</h2>
+<p>Copy a component template into <code>resources/views/vendor/april</code> to override the embedded package view. Keep only the overrides your application needs.</p>
+{% endraw %}
+{% endblock %}

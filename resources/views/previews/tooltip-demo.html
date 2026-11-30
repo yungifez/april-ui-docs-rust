@@ -1,0 +1,10 @@
+{% import "april::ui" as april %}
+{% set trigger_1 %}
+        {% call april.button(variant="outline") %}
+Hover
+{% endcall %}
+    {% endset %}
+{% set content_1 %}
+        <p>Add to library</p>
+    {% endset %}
+{{ april.tooltip(trigger=trigger_1, content=content_1) }}

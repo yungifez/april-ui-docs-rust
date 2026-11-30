@@ -1,0 +1,5 @@
+{% import "april::ui" as april %}
+<div class="flex items-center gap-6">
+    {{ april.loading_spinner() }}
+    {{ april.loading_spinner(attrs={"size": "lg", "class": "text-primary"}) }}
+</div>

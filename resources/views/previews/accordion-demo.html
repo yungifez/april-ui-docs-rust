@@ -1,0 +1,13 @@
+{% import "april::ui" as april %}
+{% set items = [
+    {"title":"What is April UI", "content":"April UI is a set of styled Laravel Rust components that takes inspiration from shadcn/ui."},
+    {"title":"What technology is it built with?", "content":"It is built using Laravel Rust, MiniJinja, Tailwind CSS, and Alpine.js."},
+    {"title":"Did any other library inspire this project?", "content":"Yes. A lot of code was borrowed from Pines UI, and some ideas were inspired by Mary UI."}
+] %}
+{% call april.accordion(type="single", collapsible=true, attrs={"class":"w-full md:w-[70%]"}) %}
+    {% for item in items %}
+        {% call april.accordion_item(trigger=item.title) %}
+            {{ item.content }}
+        {% endcall %}
+    {% endfor %}
+{% endcall %}

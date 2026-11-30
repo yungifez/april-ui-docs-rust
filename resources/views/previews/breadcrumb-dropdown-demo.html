@@ -1,0 +1,38 @@
+{% import "april::ui" as april %}
+{% set list_1 %}
+        {% call april.breadcrumb_item() %}
+{% call april.breadcrumb_link(attrs={"href": "/"}) %}
+Home
+{% endcall %}
+{% endcall %}
+        {{ april.breadcrumb_separator(separator="/") }}
+        {% call april.breadcrumb_item() %}
+{% set trigger_1 %}
+                    <button class="bg-transparent cursor-pointer flex items-center gap-1">
+                        Components
+                        <svg class="{{ "size-4" }}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 9 6 6 6-6"/>
+</svg>
+                    </button>
+                {% endset %}
+{% set content_1 %}
+                    {% call april.dropdown_menu_item() %}
+Documentation
+{% endcall %}
+                    {% call april.dropdown_menu_item() %}
+Themes
+{% endcall %}
+                    {% call april.dropdown_menu_item() %}
+GitHub
+{% endcall %}
+                {% endset %}
+{{ april.dropdown_menu(trigger=trigger_1, content=content_1, content_attrs={"align": "start"}) }}
+{% endcall %}
+        {{ april.breadcrumb_separator(separator="/") }}
+        {% call april.breadcrumb_item() %}
+{% call april.breadcrumb_page() %}
+Breadcrumb
+{% endcall %}
+{% endcall %}
+    {% endset %}
+{{ april.breadcrumb(list=list_1) }}

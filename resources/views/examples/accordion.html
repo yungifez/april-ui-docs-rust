@@ -1,7 +1,0 @@
-{% from "april::accordion" import accordion %}
-{% from "april::accordion-item" import accordion_item %}
-{% set items %}
-{{ accordion_item(slots={'trigger':'What is April UI?', 'content':'A component library with Tailwind styles and Alpine behavior.'}) }}
-{{ accordion_item(slots={'trigger':'Does this version need PHP?', 'content':'These templates render in Laravel Rust with MiniJinja.'}) }}
-{% endset %}
-{{ accordion(items, type='single', collapsible=true) }}

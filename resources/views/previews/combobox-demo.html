@@ -1,0 +1,15 @@
+{% import "april::ui" as april %}
+{% call april.combobox(name="framework", placeholder="Select a framework", attrs={"class": "max-w-sm", "x-teleport": "body"}, empty="No framework found.") %}
+{% call april.combobox_option(value="laravel") %}
+Laravel
+{% endcall %}
+    {% call april.combobox_option(value="livewire") %}
+Livewire
+{% endcall %}
+    {% call april.combobox_option(value="alpine") %}
+Alpine.js
+{% endcall %}
+    {% call april.combobox_option(value="tailwind") %}
+Tailwind CSS
+{% endcall %}
+{% endcall %}

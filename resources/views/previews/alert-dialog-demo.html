@@ -1,0 +1,18 @@
+{% import "april::ui" as april %}
+{% set trigger_1 %}
+        {% call april.button(variant="outline") %}
+Delete account
+{% endcall %}
+    {% endset %}
+{% set content_1 %}
+        {{ april.alert_dialog_header(title="Are you absolutely sure?", description="This action cannot be undone. This will permanently delete your account and remove your data from our servers.") }}
+        {% call april.alert_dialog_footer() %}
+{% call april.alert_dialog_cancel() %}
+Cancel
+{% endcall %}
+            {% call april.alert_dialog_action() %}
+Continue
+{% endcall %}
+{% endcall %}
+    {% endset %}
+{{ april.alert_dialog(trigger=trigger_1, content=content_1) }}

@@ -1,98 +1,152 @@
 use april_ui_rust::{AprilUi, COMPONENTS};
+use laravel::time::{Dates, ToSpan};
 use laravel::{Application, foundation::ApplicationBuilder, view::View};
-use serde_json::json;
-include!(concat!(env!("OUT_DIR"), "/examples.rs"));
+use serde_json::{Value, json};
+use std::sync::LazyLock;
 
-pub fn page(name: &str) -> View {
-    let code = EXAMPLES
+static PAGES: LazyLock<Value> = LazyLock::new(|| {
+    serde_json::from_str(include_str!("../resources/content/pages.json"))
+        .expect("valid built page metadata")
+});
+static GROUPS: LazyLock<Value> = LazyLock::new(|| {
+    serde_json::from_str(include_str!("../resources/content/navigation.json"))
+        .expect("valid navigation")
+});
+static CODES: LazyLock<Value> = LazyLock::new(|| {
+    serde_json::from_str(include_str!("../resources/content/code.json"))
+        .expect("valid built example sources")
+});
+static HIGHLIGHTS: LazyLock<Value> = LazyLock::new(|| {
+    serde_json::from_str(include_str!("../resources/content/highlights.json"))
+        .expect("valid built highlighting")
+});
+
+pub fn pages() -> &'static [Value] {
+    PAGES.as_array().expect("page list")
+}
+pub fn preview_names() -> Vec<String> {
+    CODES
+        .as_object()
+        .expect("example sources")
+        .keys()
+        .filter(|name| !name.starts_with("block-"))
+        .cloned()
+        .collect()
+}
+
+fn data(slug: &str, title: &str, description: &str) -> Value {
+    let links: Vec<&Value> = GROUPS
+        .as_array()
+        .expect("navigation groups")
         .iter()
-        .find(|(key, _)| *key == name)
-        .map(|(_, code)| *code)
-        .unwrap_or("");
+        .flat_map(|group| group["links"].as_array().expect("group links"))
+        .collect();
+    let search: Vec<Value> = pages().iter().map(|page| json!({"title":page["title"], "description":page["description"], "url":format!("/docs/1.x/{}", page["slug"].as_str().unwrap_or(""))})).collect();
+    let dates: serde_json::Map<String, Value> = [-365, -30, -10, -1, 0, 1, 7, 10, 14, 30, 365]
+        .into_iter()
+        .map(|days| {
+            (
+                days.to_string(),
+                json!(laravel::now().plus(days.days()).format("%Y-%m-%d")),
+            )
+        })
+        .collect();
+    json!({"title":title,"description":description,"groups":*GROUPS,"links":links,"searchIndex":search,"docsVersion":"1.x", "current_path":format!("/docs/1.x/{slug}"),"dates":dates,"has_editor":slug=="components/editor"})
+}
+
+pub fn page(slug: &str) -> View {
+    let meta = pages()
+        .iter()
+        .find(|page| page["slug"].as_str() == Some(slug))
+        .expect("registered documentation page");
     laravel::view(
-        "docs::page",
-        json!({
-            "component_name": name,
-            "title": name.split('-').map(|word| { let mut chars = word.chars(); chars.next().unwrap().to_uppercase().collect::<String>() + chars.as_str() }).collect::<Vec<_>>().join(" "),
-            "components": COMPONENTS,
-            "example_code": code,
-            "description": description(name),
-            "has_editor": name == "editor",
-        }),
+        meta["view"].as_str().expect("page view"),
+        data(
+            slug,
+            meta["title"].as_str().unwrap_or(""),
+            meta["description"].as_str().unwrap_or(""),
+        ),
     )
+}
+
+fn component_page(name: &str) -> View {
+    let slug = format!("components/{name}");
+    if pages()
+        .iter()
+        .any(|page| page["slug"].as_str() == Some(&slug))
+    {
+        return page(&slug);
+    }
+    let parent = pages()
+        .iter()
+        .filter_map(|page| page["slug"].as_str())
+        .filter(|slug| slug.starts_with("components/"))
+        .filter(|slug| name.starts_with(&format!("{}-", slug.trim_start_matches("components/"))))
+        .max_by_key(|slug| slug.len())
+        .unwrap_or("components/button");
+    page(parent)
 }
 
 pub fn builder() -> ApplicationBuilder {
     Application::configure()
-        .for_testing(env!("CARGO_MANIFEST_DIR"))
-        .with_providers(|providers| { providers.add(AprilUi); })
-        .with_views(|views, _| { views.namespace("docs", laravel::embed!("resources/views")); })
+        .with_providers(|providers| {
+            providers.add(AprilUi);
+        })
+        .with_views(|views, _| {
+            views.namespace("docs", laravel::embed!("resources/views"));
+            views.minijinja(|environment| {
+                environment.add_function("docs_source", |name: String| {
+                    CODES[&name]["code"].as_str().unwrap_or("").to_owned()
+                });
+                environment.add_function("docs_code_title", |name: String| {
+                    CODES[&name]["title"]
+                        .as_str()
+                        .unwrap_or("Component Code")
+                        .to_owned()
+                });
+                environment.add_function("docs_highlight", |name: String, dark: bool| {
+                    laravel::view::minijinja::Value::from_safe_string(
+                        HIGHLIGHTS[&name][if dark { "dark" } else { "light" }]
+                            .as_str()
+                            .unwrap_or("")
+                            .to_owned(),
+                    )
+                });
+            });
+        })
         .with_routing(|routing, _| {
             routing.assets("docs", laravel::embed!("public"));
             routing.web(|route| {
-                route.get("/", || async { page("button") });
-                route.get("/installation", || async {
-                    laravel::view("docs::installation", json!({"component_name":"installation", "title":"Installation", "components":COMPONENTS, "has_editor":false}))
-                });
+                route.get("/", || async { page("components/button") });
+                route.get("/docs", || async { page("") });
+                route.get("/docs/1.x", || async { page("") });
+                route.get("/installation", || async { page("installation") });
+                for record in pages() {
+                    let slug = record["slug"].as_str().expect("page slug").to_owned();
+                    if slug.is_empty() {
+                        continue;
+                    }
+                    route.get(&format!("/docs/1.x/{slug}"), move || {
+                        let slug = slug.clone();
+                        async move { page(&slug) }
+                    });
+                }
                 for &name in COMPONENTS {
-                    route.get(&format!("/components/{name}"), move || async move { page(name) });
+                    route.get(&format!("/components/{name}"), move || async move {
+                        component_page(name)
+                    });
+                }
+                for name in preview_names() {
+                    route.get(&format!("/previews/{name}"), move || {
+                        let name = name.clone();
+                        async move {
+                            let mut data = data("", "Component preview", "");
+                            data["preview_name"] = json!(name);
+                            data["has_editor"] = json!(name.starts_with("editor"));
+                            laravel::view("docs::preview-frame", data)
+                        }
+                    });
                 }
             });
         })
-}
-
-fn description(name: &str) -> &'static str {
-    if name.starts_with("sidebar") {
-        return "Compose a responsive navigation sidebar with shared collapse state.";
-    }
-    if name.starts_with("alert-dialog") {
-        return "Ask for a decision in a focused modal with explicit action and cancel controls.";
-    }
-    match name.split('-').next().unwrap_or(name) {
-        "accordion" => {
-            "Organize related content into expandable sections with keyboard navigation."
-        }
-        "alert" => "Display an important message, with optional dismissal and timeout behavior.",
-        "attachment" => "Show a file, its processing state, and the actions available for it.",
-        "avatar" => "Represent a person with an image and a fallback when the image cannot load.",
-        "badge" => "Add a compact status or category label.",
-        "banner" => "Show a dismissible announcement above or below your content.",
-        "breadcrumb" => "Help people understand their location within a navigation hierarchy.",
-        "bubble" => "Present conversation content with alignment, variants, and reactions.",
-        "button" => "Trigger an action or follow a link, with variants for emphasis and intent.",
-        "calendar" => {
-            "Choose dates with keyboard navigation, range selection, and multiple selection."
-        }
-        "card" => "Group a title, description, content, and footer in one surface.",
-        "carousel" => "Browse a sequence of slides with buttons or keyboard controls.",
-        "chart" => "Visualize data with an accessible SVG chart or compose simple bars.",
-        "checkbox" => "Select a boolean option with a native form input.",
-        "collapsible" => "Reveal or hide a section of content from a trigger.",
-        "combobox" => "Search a list of options and submit the selected value.",
-        "command" => "Filter and navigate commands from a searchable list.",
-        "context" => "Open a contextual action menu with a right-click or keyboard shortcut.",
-        "data" => {
-            "Display tabular data with client-side search, sorting, selection, and pagination."
-        }
-        "date" => "Choose a date from a popover calendar and synchronize a form field.",
-        "dialog" => "Open a modal with focus trapping, accessible labels, and optional dismissal.",
-        "dropdown" => "Open a keyboard-accessible action menu with nested submenus.",
-        "editor" => "Edit rich text with an optional TipTap bundle and a configurable toolbar.",
-        "input" => "Collect a form value, with optional labeling and validation feedback.",
-        "label" => "Give a form control a visible, associated label.",
-        "loading" => "Indicate that content or an action is loading.",
-        "native" => "Choose an option with a styled native select control.",
-        "popover" => "Show contextual content anchored to its trigger.",
-        "select" => "Choose one or more options with a custom list and native form values.",
-        "separator" => "Separate adjacent groups of content horizontally or vertically.",
-        "sheet" => "Open a focused panel from an edge of the viewport.",
-        "skeleton" => "Show a temporary shape while content loads.",
-        "slider" => "Adjust a numeric value with a native range input.",
-        "steps" => "Show completed, current, and upcoming steps in a process.",
-        "switch" => "Toggle a setting and synchronize its native checkbox value.",
-        "tabs" => "Switch between related panels with automatic or manual keyboard activation.",
-        "textarea" => "Collect a multiline text value.",
-        "tooltip" => "Reveal a short description when a trigger is hovered or focused.",
-        _ => "A small supporting element for composing April UI components.",
-    }
 }

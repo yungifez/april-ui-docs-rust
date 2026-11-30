@@ -1,0 +1,30 @@
+{% import "april::ui" as april %}
+{% set page_content %}{% block content %}{% endblock %}{% endset %}
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ title }} | April UI Rust</title>
+<meta name="description" content="{{ description }}">
+<script src="{{ vendor_asset('docs','theme.js') }}"></script>
+<link rel="icon" type="image/svg+xml" href="{{ vendor_asset('docs','favicon.svg') }}">
+<link rel="stylesheet" href="{{ vendor_asset('docs','examples.css') }}">
+{% if has_editor %}<script defer src="{{ vendor_asset('april','editor.js') }}"></script>{% endif %}
+<script defer src="{{ vendor_asset('april','april.js') }}"></script>
+<script defer src="{{ vendor_asset('docs','docs.js') }}"></script>
+</head>
+<body class="scroll-smooth">
+{% include "docs::header" %}
+<main class="max-w-screen min-h-screen">
+{% call april.sidebar_layout(attrs={'class':'items-start px-3'}) %}
+{% set menu %}{% include "docs::menu" %}{% endset %}
+{{ april.sidebar(collapsible='none', content=menu, content_attrs={'class':'beautify-scrollbar'}, attrs={'class':'hidden h-[calc(100vh-16px)] w-full bg-background shrink-0 lg:sticky lg:top-0 lg:flex lg:w-fit lg:min-w-[270px] max-h-[calc(100vh-16px)]'}) }}
+{% call april.sidebar_inset(attrs={'class':'relative bg-transparent min-w-0 max-w-full docs-layout lg:mx-auto px-2 lg:max-w-3xl py-6 lg:gap-4 lg:py-8'}) %}
+<div class="space-y-2"><h1 class="scroll-m-20 text-4xl font-bold tracking-tight">{{ title }}</h1><p class="text-lg text-muted-foreground">{{ description }}</p></div>
+{{ page_content }}
+{% endcall %}
+{% endcall %}
+</main>
+{% include "docs::footer" %}
+</body></html>

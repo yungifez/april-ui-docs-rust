@@ -1,5 +1,0 @@
-{% from "april::attachment" import attachment %}
-{% from "april::attachment-group" import attachment_group %}
-{% from "april::attachment-action" import attachment_action %}
-{% set actions %}{{ attachment_action('↓', attrs={'aria-label':'Download report'}) }}{% endset %}
-{% call attachment_group() %}{{ attachment(slots={'media':'PDF','content':'Quarterly report.pdf','actions':actions}) }}{% endcall %}

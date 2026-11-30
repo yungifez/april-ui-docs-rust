@@ -1,0 +1,19 @@
+{% extends "docs::layout" %}
+{% import "april::ui" as april %}
+{% import "docs::helpers" as docs %}
+{% block content %}
+{{ docs.preview("input-demo") }}{% raw %}
+<h2>File</h2>
+{% endraw %}{{ docs.preview("input-file-demo") }}{% raw %}
+<h2>Disabled</h2>
+{% endraw %}{{ docs.preview("input-disabled-demo") }}{% raw %}
+<h2>Checkbox (and radio)</h2>
+{% endraw %}{{ docs.preview("input-checkbox-demo") }}{% raw %}
+<h2>With label component</h2>
+{% endraw %}{{ docs.preview("input-with-label-demo") }}{% raw %}
+<h2>With button component</h2>
+{% endraw %}{{ docs.preview("input-with-button-demo") }}{% raw %}
+<h2>Overriding Views</h2>
+<p>Copy a component template into <code>resources/views/vendor/april</code> to override the embedded package view. Keep only the overrides your application needs.</p>
+{% endraw %}
+{% endblock %}

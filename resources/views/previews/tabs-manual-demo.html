@@ -1,0 +1,55 @@
+{% import "april::ui" as april %}
+{% set list_1 %}
+        {% call april.tabs_trigger(value="account", attrs={"class": "w-full"}) %}
+Account
+{% endcall %}
+        {% call april.tabs_trigger(value="password", attrs={"class": "w-full"}) %}
+Password
+{% endcall %}
+    {% endset %}
+{% call april.tabs(defaultValue="account", activationMode="manual", attrs={"class": "w-[400px]"}, list=list_1, list_attrs={"class": "w-full"}) %}
+{% call april.tabs_content(value="account") %}
+{% set content_1 %}
+                <div class="space-y-1">
+                    {% call april.label(attrs={"for": "name"}) %}
+Name
+{% endcall %}
+                    {{ april.input(attrs={"id": "name", "value": "Pedro Duarte", "class": "w-full"}) }}
+                </div>
+                <div class="space-y-1">
+            {% call april.label(attrs={"for": "username"}) %}
+Username
+{% endcall %}
+                    {{ april.input(attrs={"id": "username", "value": "@peduarte", "class": "w-full"}) }}
+                </div>
+            {% endset %}
+{% set footer_1 %}
+                {% call april.button() %}
+Save changes
+{% endcall %}
+            {% endset %}
+{{ april.card(title="Account", description="Make changes to your account here. Click save when you're done.", content=content_1, content_attrs={"class": "space-y-2"}, footer=footer_1) }}
+{% endcall %}
+    {% call april.tabs_content(value="password") %}
+{% set content_2 %}
+                <div class="space-y-1">
+                    {% call april.label(attrs={"for": "current"}) %}
+Current password
+{% endcall %}
+                    {{ april.input(type="password", attrs={"id": "current", "class": "w-full"}) }}
+                </div>
+                <div class="space-y-1">
+                    {% call april.label(attrs={"for": "new"}) %}
+New password
+{% endcall %}
+                    {{ april.input(type="password", attrs={"id": "new", "class": "w-full"}) }}
+                </div>
+            {% endset %}
+{% set footer_2 %}
+                {% call april.button() %}
+Save password
+{% endcall %}
+            {% endset %}
+{{ april.card(title="Password", description="Change your password here. After saving, you'll be logged out.", content=content_2, content_attrs={"class": "space-y-2"}, footer=footer_2) }}
+{% endcall %}
+{% endcall %}

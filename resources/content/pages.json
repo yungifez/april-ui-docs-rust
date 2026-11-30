@@ -1,0 +1,290 @@
+[
+  {
+    "slug": "components/accordion",
+    "title": "Accordion",
+    "description": "A vertically stacked set of interactive headings that each reveal a section of content.",
+    "view": "docs::pages.components-accordion"
+  },
+  {
+    "slug": "components/alert-dialog",
+    "title": "Alert Dialog",
+    "description": "A modal dialog that interrupts the user with important content and expects a response.",
+    "view": "docs::pages.components-alert-dialog"
+  },
+  {
+    "slug": "components/alert",
+    "title": "Alert",
+    "description": "Displays a callout for user attention.",
+    "view": "docs::pages.components-alert"
+  },
+  {
+    "slug": "components/aspect-ratio",
+    "title": "Aspect Ratio",
+    "description": "Displays content inside a box with a consistent width-to-height ratio.",
+    "view": "docs::pages.components-aspect-ratio"
+  },
+  {
+    "slug": "components/attachment",
+    "title": "Attachment",
+    "description": "Displays a file or image attachment with media, metadata, state, and actions.",
+    "view": "docs::pages.components-attachment"
+  },
+  {
+    "slug": "components/avatar",
+    "title": "Avatar",
+    "description": "An image element with a fallback for representing the user.",
+    "view": "docs::pages.components-avatar"
+  },
+  {
+    "slug": "components/badge",
+    "title": "Badge",
+    "description": "Displays a badge or a component that looks like a badge.",
+    "view": "docs::pages.components-badge"
+  },
+  {
+    "slug": "components/banner",
+    "title": "Banner",
+    "description": "Displays a temporary message at the top or bottom of an application.",
+    "view": "docs::pages.components-banner"
+  },
+  {
+    "slug": "components/breadcrumb",
+    "title": "Breadcrumb",
+    "description": "Displays the path to the current resource using a hierarchy of links.",
+    "view": "docs::pages.components-breadcrumb"
+  },
+  {
+    "slug": "components/bubble",
+    "title": "Bubble",
+    "description": "Displays conversational content in a message bubble.",
+    "view": "docs::pages.components-bubble"
+  },
+  {
+    "slug": "components/button-group",
+    "title": "Button Group",
+    "description": "Groups related buttons together with consistent spacing and borders.",
+    "view": "docs::pages.components-button-group"
+  },
+  {
+    "slug": "components/button",
+    "title": "Button",
+    "description": "Displays a button.",
+    "view": "docs::pages.components-button"
+  },
+  {
+    "slug": "components/calendar",
+    "title": "Calendar",
+    "description": "A date field component that allows users to enter and edit date.",
+    "view": "docs::pages.components-calendar"
+  },
+  {
+    "slug": "components/card",
+    "title": "Card",
+    "description": "Displays a card with header, content, and footer.",
+    "view": "docs::pages.components-card"
+  },
+  {
+    "slug": "components/carousel",
+    "title": "Carousel",
+    "description": "A slideshow for cycling through a collection of content.",
+    "view": "docs::pages.components-carousel"
+  },
+  {
+    "slug": "components/chart",
+    "title": "Chart",
+    "description": "Responsive Alpine charts with shadcn-style config, tooltips, legends, and theme tokens.",
+    "view": "docs::pages.components-chart"
+  },
+  {
+    "slug": "components/checkbox",
+    "title": "Checkbox",
+    "description": "Displays a native checkbox with April UI styling.",
+    "view": "docs::pages.components-checkbox"
+  },
+  {
+    "slug": "components/collapsible",
+    "title": "Collapsible",
+    "description": "An interactive component which expands and collapses a panel.",
+    "view": "docs::pages.components-collapsible"
+  },
+  {
+    "slug": "components/combobox",
+    "title": "Combobox",
+    "description": "An input with a searchable list of selectable options.",
+    "view": "docs::pages.components-combobox"
+  },
+  {
+    "slug": "components/command",
+    "title": "Command",
+    "description": "Fast, composable, styled command menu.",
+    "view": "docs::pages.components-command"
+  },
+  {
+    "slug": "components/context-menu",
+    "title": "Context Menu",
+    "description": "Displays a menu of actions at the user's pointer position.",
+    "view": "docs::pages.components-context-menu"
+  },
+  {
+    "slug": "components/data-table",
+    "title": "Data Table",
+    "description": "A client-side Alpine data table with sorting, search, selection, pagination, and custom cells.",
+    "view": "docs::pages.components-data-table"
+  },
+  {
+    "slug": "components/date-picker",
+    "title": "Date Picker",
+    "description": "A date picker component.",
+    "view": "docs::pages.components-date-picker"
+  },
+  {
+    "slug": "components/dialog",
+    "title": "Dialog",
+    "description": "A window overlaid on either the primary window or another dialog window, rendering the content underneath inert.",
+    "view": "docs::pages.components-dialog"
+  },
+  {
+    "slug": "components/dropdown-menu",
+    "title": "Dropdown Menu",
+    "description": "Displays a menu to the user — such as a set of actions or functions — triggered by a button.",
+    "view": "docs::pages.components-dropdown-menu"
+  },
+  {
+    "slug": "components/editor",
+    "title": "Editor",
+    "description": "A rich text editor with a configurable toolbar.",
+    "view": "docs::pages.components-editor"
+  },
+  {
+    "slug": "components/input-group",
+    "title": "Input Group",
+    "description": "Groups a native input, label, and validation message.",
+    "view": "docs::pages.components-input-group"
+  },
+  {
+    "slug": "components/input",
+    "title": "Input",
+    "description": "Displays a form input field or a component that looks like an input field.",
+    "view": "docs::pages.components-input"
+  },
+  {
+    "slug": "components/label",
+    "title": "Label",
+    "description": "Renders an accessible label associated with controls.",
+    "view": "docs::pages.components-label"
+  },
+  {
+    "slug": "components/loading-spinner",
+    "title": "Loading Spinner",
+    "description": "Indicates that an operation is in progress.",
+    "view": "docs::pages.components-loading-spinner"
+  },
+  {
+    "slug": "components/native-select",
+    "title": "Native Select",
+    "description": "Displays a styled browser-native select control.",
+    "view": "docs::pages.components-native-select"
+  },
+  {
+    "slug": "components/popover",
+    "title": "Popover",
+    "description": "Displays rich content in a portal, triggered by a button.",
+    "view": "docs::pages.components-popover"
+  },
+  {
+    "slug": "components/select",
+    "title": "Select",
+    "description": "Displays a list of options for the user to pick from—triggered by a button.",
+    "view": "docs::pages.components-select"
+  },
+  {
+    "slug": "components/separator",
+    "title": "Separator",
+    "description": "Separates content with a horizontal or vertical rule.",
+    "view": "docs::pages.components-separator"
+  },
+  {
+    "slug": "components/sheet",
+    "title": "Sheet",
+    "description": "Extends the Dialog component to display content that complements the main content of the screen.",
+    "view": "docs::pages.components-sheet"
+  },
+  {
+    "slug": "components/sidebar",
+    "title": "Sidebar",
+    "description": "A composable, collapsible sidebar for application layouts.",
+    "view": "docs::pages.components-sidebar"
+  },
+  {
+    "slug": "components/skeleton",
+    "title": "Skeleton",
+    "description": "Use to show a placeholder while content is loading.",
+    "view": "docs::pages.components-skeleton"
+  },
+  {
+    "slug": "components/slider",
+    "title": "Slider",
+    "description": "Lets a user choose a numeric value from a range.",
+    "view": "docs::pages.components-slider"
+  },
+  {
+    "slug": "components/steps",
+    "title": "Steps",
+    "description": "Shows progress through a sequence of tasks with completed, active, and inactive states.",
+    "view": "docs::pages.components-steps"
+  },
+  {
+    "slug": "components/switch",
+    "title": "Switch",
+    "description": "A control that allows the user to toggle between checked and not checked.",
+    "view": "docs::pages.components-switch"
+  },
+  {
+    "slug": "components/tabs",
+    "title": "Tabs",
+    "description": "A set of layered sections of content—known as tab panels—that are displayed one at a time.",
+    "view": "docs::pages.components-tabs"
+  },
+  {
+    "slug": "components/textarea",
+    "title": "Textarea",
+    "description": "Displays a form textarea or a component that looks like a textarea.",
+    "view": "docs::pages.components-textarea"
+  },
+  {
+    "slug": "components/tooltip",
+    "title": "Tooltip",
+    "description": "A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.",
+    "view": "docs::pages.components-tooltip"
+  },
+  {
+    "slug": "data-attributes",
+    "title": "Data attributes",
+    "description": "Style any part of a component from your own CSS.",
+    "view": "docs::pages.data-attributes"
+  },
+  {
+    "slug": "",
+    "title": "Introduction",
+    "description": "April UI components for Laravel Rust, MiniJinja, Tailwind CSS, and Alpine.js.",
+    "view": "docs::pages.introduction"
+  },
+  {
+    "slug": "installation",
+    "title": "Installation",
+    "description": "Install April UI Rust in a Laravel Rust application with MiniJinja.",
+    "view": "docs::pages.installation"
+  },
+  {
+    "slug": "starter-kits",
+    "title": "Starter kits",
+    "description": "Start with the Rust installation guide. A Rust starter kit is not available yet.",
+    "view": "docs::pages.starter-kits"
+  },
+  {
+    "slug": "theming",
+    "title": "Theming",
+    "description": "Using CSS Variables for theming.",
+    "view": "docs::pages.theming"
+  }
+]

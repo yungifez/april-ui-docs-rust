@@ -1,0 +1,2 @@
+{% import "april::ui" as april %}
+{{ april.calendar(numberOfMonths=2, pagedNavigation=true, showWeekNumber=true, showOutsideDays=false, defaultMonth=(dates["0"][:7] ~ "-01"), attrs={"class": "rounded-md border"}) }}

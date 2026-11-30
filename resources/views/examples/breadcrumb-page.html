@@ -1,8 +1,0 @@
-{% from "april::breadcrumb" import breadcrumb %}
-{% from "april::breadcrumb-item" import breadcrumb_item %}
-{% from "april::breadcrumb-link" import breadcrumb_link %}
-{% from "april::breadcrumb-page" import breadcrumb_page %}
-{% from "april::breadcrumb-separator" import breadcrumb_separator %}
-{% from "april::breadcrumb-elipsis" import breadcrumb_elipsis %}
-{% set list %}{{ breadcrumb_item(breadcrumb_link('Docs', attrs={'href':'/'})) }}{{ breadcrumb_separator() }}{{ breadcrumb_item(breadcrumb_elipsis()) }}{{ breadcrumb_separator() }}{{ breadcrumb_item(breadcrumb_page('Components')) }}{% endset %}
-{{ breadcrumb(slots={'list':list}) }}

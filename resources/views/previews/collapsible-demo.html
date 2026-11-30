@@ -1,0 +1,27 @@
+{% import "april::ui" as april %}
+{% set trigger_1 %}
+        <div class="flex items-center justify-between gap-4 px-4">
+            <h4 class="text-sm font-semibold">Order #4189</h4>
+            {% call april.button(variant="ghost", size="icon", attrs={"class": "size-8", "aria-label": "Toggle details"}) %}
+<svg class="{{ "size-4" }}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="m7 15 5 5 5-5"/>
+  <path d="m7 9 5-5 5 5"/>
+</svg>
+{% endcall %}
+        </div>
+        <div class="flex items-center justify-between rounded-md border px-4 py-2 text-sm">
+            <span class="text-muted-foreground">Status</span>
+            <span class="font-medium">Shipped</span>
+        </div>
+    {% endset %}
+{% set content_1 %}
+        <div class="rounded-md border px-4 py-2 text-sm">
+            <p class="font-medium">Shipping address</p>
+            <p class="text-muted-foreground">100 Market St, San Francisco</p>
+        </div>
+        <div class="rounded-md border px-4 py-2 text-sm">
+            <p class="font-medium">Items</p>
+            <p class="text-muted-foreground">2x Studio Headphones</p>
+        </div>
+    {% endset %}
+{{ april.collapsible(attrs={"class": "flex w-full max-w-md flex-col gap-2 rounded-lg border p-4"}, trigger=trigger_1, content=content_1, content_attrs={"class": "flex flex-col gap-2"}) }}

@@ -1,0 +1,16 @@
+{% import "april::ui" as april %}
+{% set activity = [{"month": "Jan", "desktop": 186, "mobile": 80}, {"month": "Feb", "desktop": 305, "mobile": 200}, {"month": "Mar", "desktop": 237, "mobile": 120}, {"month": "Apr", "desktop": 73, "mobile": 190}, {"month": "May", "desktop": 209, "mobile": 130}, {"month": "Jun", "desktop": 214, "mobile": 140}] %}
+{% set activityConfig = {"desktop": {"label": "Desktop", "color": "var(--chart-1)"}, "mobile": {"label": "Mobile", "color": "var(--chart-2)"}} %}
+<div class="grid gap-6 lg:grid-cols-2">
+    {% set header_1 %}
+            <h3 class="font-semibold">Monthly visitors</h3>
+            <p class="text-sm text-muted-foreground">Desktop and mobile visitors for the last six months.</p>
+        {% endset %}
+{{ april.chart(label="Monthly visitors", data=activity, config=activityConfig, xKey="month", header=header_1) }}
+
+    {% set header_2 %}
+            <h3 class="font-semibold">Visitor trend</h3>
+            <p class="text-sm text-muted-foreground">The same data, displayed as an area chart.</p>
+        {% endset %}
+{{ april.chart(label="Visitor trend", data=activity, config=activityConfig, xKey="month", type="area", attrs={"class": "bg-muted/30"}, header=header_2) }}
+</div>

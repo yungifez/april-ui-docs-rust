@@ -1,0 +1,7 @@
+{% import "april::ui" as april %}
+<div class="flex w-full max-w-sm items-center space-x-2">
+    {{ april.input(type="email", attrs={"placeholder": "Email", "class": "w-full"}) }}
+    {% call april.button(type="submit") %}
+Subscribe
+{% endcall %}
+</div>

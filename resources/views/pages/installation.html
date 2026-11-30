@@ -1,0 +1,48 @@
+{% extends "docs::layout" %}
+{% import "april::ui" as april %}
+{% import "docs::helpers" as docs %}
+{% block content %}
+{% raw %}<p>April UI Rust is a development port for Laravel Rust 0.1.0. Use it in a Laravel Rust application with MiniJinja views. The API can change as the framework develops.</p>
+<h2>Requirements</h2>
+<ul>
+<li>Rust 1.99 or later</li>
+<li>Laravel Rust 0.1.0 with the <code>minijinja</code> feature</li>
+<li>Node.js 22 or later to build the package assets</li>
+</ul>
+<h2>1. Build the local package</h2>
+<p>The Rust package is not published yet. Keep your application and the <code>april-ui-rust</code> checkout in sibling directories. From the package directory, build the assets:</p>
+{% endraw %}{{ docs.code_block("installation-rust-build") }}{% raw %}
+<h2>2. Add the Cargo dependency</h2>
+<p>Add the local package to your application's <code>Cargo.toml</code>. Enable MiniJinja on your existing Laravel Rust dependency:</p>
+{% endraw %}{{ docs.code_block("installation-rust-cargo") }}{% raw %}
+<h2>3. Register the provider</h2>
+<p>Add <code>AprilUi</code> to your application's provider list. Keep your existing routes and application configuration:</p>
+{% endraw %}{{ docs.code_block("installation-rust-provider") }}{% raw %}
+<p>The provider registers the <code>april</code> view namespace, component helpers, and package assets.</p>
+<h2>4. Load the styles and scripts</h2>
+<p>Add these tags to your MiniJinja layout's <code>&lt;head&gt;</code>:</p>
+{% endraw %}{{ docs.code_block("installation-rust-layout") }}{% raw %}
+<p>The standalone script includes Alpine and its focus, collapse, and anchor plugins. Load it once. If your application already starts Alpine, use the ESM integration below.</p>
+<p>The package stylesheet includes the component styles and default theme. Use your application's Tailwind CSS 4 build for additional utility classes in your own templates. Import the package's <code>resources/theme.css</code> in that build and include your application views as a Tailwind source.</p>
+<h2>5. Render a component</h2>
+<p>Import April's macros in a MiniJinja view. Pass plain content as an argument, or use a native caller block for nested markup:</p>
+{% endraw %}{{ docs.code_block("installation-rust-component") }}{% raw %}
+<p>Pass HTML attributes through <code>attrs</code>. Tailwind class conflicts are resolved with the Rust <code>tw_merge</code> crate.</p>
+<h2>Nested components</h2>
+<p>Use direct arguments for auxiliary content such as a trigger. Capture markup with MiniJinja's <code>{% set %}</code> block when that argument contains another component:</p>
+{% endraw %}{{ docs.code_block("installation-rust-nested") }}{% raw %}
+<p>These are native MiniJinja macros and caller blocks. The port does not add Blade tags or named slots. Plain text is escaped automatically.</p>
+<h2>Optional rich text editor</h2>
+<p>Load the editor bundle <strong>before</strong> the standalone script, only on pages that render <code>april.editor()</code>:</p>
+{% endraw %}{{ docs.code_block("installation-rust-editor") }}{% raw %}
+<p>TipTap stays out of the core JavaScript bundle.</p>
+<h2>Existing Alpine applications</h2>
+<p>Import <code>registerApril</code> from the package's <code>dist/april.esm.js</code> into your application bundle. Register Alpine's focus, collapse, and anchor plugins, call <code>registerApril(Alpine)</code>, and start Alpine once. If you use the editor, also import <code>editor</code> from <code>dist/editor.esm.js</code> and register it with <code>Alpine.data('editor', editor)</code> before starting Alpine.</p>
+<h2>Run this documentation site</h2>
+<p>Keep <code>april-ui-docs-rust</code> beside <code>april-ui-rust</code>. From the docs checkout:</p>
+{% endraw %}{{ docs.code_block("installation-rust-docs") }}{% raw %}
+<p>Copy <code>.env.example</code> only when you do not already have a <code>.env</code> file. Open <a href="http://127.0.0.1:8788">http://127.0.0.1:8788</a> to test the live components.</p>
+<h2>Current scope</h2>
+<p>There is no Rust starter kit yet. The Blade and Livewire starter kits belong to the original PHP package. Livewire integration, PHP Artisan commands, and the PHP package's MCP server are not part of this port.</p>
+{% endraw %}
+{% endblock %}

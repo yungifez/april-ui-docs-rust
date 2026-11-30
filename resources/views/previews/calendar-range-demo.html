@@ -1,0 +1,5 @@
+{% import "april::ui" as april %}
+<div x-data="{ value: { from: null, to: null } }" @value-change="value = $event.detail.value" class="flex w-full max-w-72 flex-col items-center">
+    {{ april.calendar(mode="range", selected={"from": dates["0"], "to": dates["14"]}, attrs={"class": "rounded-md border"}) }}
+    <p x-text="'Selected range is from '+value['from']+' to '+value['to']" class="my-2 wrap-break-word"></p>
+</div>

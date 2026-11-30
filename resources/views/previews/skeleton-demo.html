@@ -1,0 +1,8 @@
+{% import "april::ui" as april %}
+<div class="flex items-center space-x-4">
+    {{ april.skeleton(attrs={"class": "h-12 w-12 rounded-full"}) }}
+    <div class="space-y-2">
+        {{ april.skeleton(attrs={"class": "h-4 w-[250px]"}) }}
+        {{ april.skeleton(attrs={"class": "h-4 w-[200px]"}) }}
+    </div>
+</div>

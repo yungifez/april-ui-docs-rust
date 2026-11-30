@@ -1,0 +1,7 @@
+{% import "april::ui" as april %}
+<div class="grid w-full max-w-sm items-center gap-1.5">
+    {% call april.label(attrs={"for": "demo-4"}) %}
+Email
+{% endcall %}
+    {{ april.input(type="email", attrs={"id": "demo-4", "placeholder": "Email", "class": "w-full"}) }}
+</div>

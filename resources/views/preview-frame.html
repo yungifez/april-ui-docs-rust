@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ preview_name }} | April UI Rust</title>
+<script src="{{ vendor_asset('docs','theme.js') }}"></script>
+<link rel="stylesheet" href="{{ vendor_asset('docs','examples.css') }}">
+{% if has_editor %}<script defer src="{{ vendor_asset('april','editor.js') }}"></script>{% endif %}
+<script defer src="{{ vendor_asset('april','april.js') }}"></script>
+</head><body><div data-preview="{{ preview_name }}" class="flex min-h-screen w-full items-center justify-center p-10">{% include 'docs::previews.' ~ preview_name %}</div></body></html>

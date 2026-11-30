@@ -1,0 +1,269 @@
+{% import "april::ui" as april %}
+{% call april.sidebar_layout(attrs={"class": "w-full min-w-0 flex-nowrap"}) %}
+{% set header_1 %}
+            {% set trigger_1 %}
+                    {% call april.button(variant="ghost", size="none", attrs={"class": "h-10 w-full justify-between px-2 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0"}) %}
+<span class="flex min-w-0 items-center gap-2">
+                            <span
+                                class="flex size-7 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground">
+                                <svg class="{{ "size-4" }}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/>
+    <path d="m6.08 9.5-3.5 1.6a1 1 0 0 0 0 1.81l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9a1 1 0 0 0 0-1.83l-3.5-1.59"/>
+    <path d="m6.08 14.5-3.5 1.6a1 1 0 0 0 0 1.81l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9a1 1 0 0 0 0-1.83l-3.5-1.59"/>
+</svg>
+                            </span>
+                            <span class="truncate font-semibold group-data-[collapsible=icon]:hidden">Acme Inc.</span>
+                        </span>
+                        <svg class="{{ "size-4 shrink-0 group-data-[collapsible=icon]:hidden" }}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="m7 15 5 5 5-5"/>
+  <path d="m7 9 5-5 5 5"/>
+</svg>
+{% endcall %}
+                {% endset %}
+{% set content_1 %}
+                    {% call april.dropdown_menu_label() %}
+Switch workspace
+{% endcall %}
+                    {{ april.dropdown_menu_separator() }}
+                    {% call april.dropdown_menu_item() %}
+Acme Inc.
+                        {% call april.dropdown_menu_shortcut() %}
+⌘1
+{% endcall %}
+{% endcall %}
+                    {% call april.dropdown_menu_item() %}
+Design team
+                        {% call april.dropdown_menu_shortcut() %}
+⌘2
+{% endcall %}
+{% endcall %}
+                    {{ april.dropdown_menu_separator() }}
+                    {% call april.dropdown_menu_item() %}
+Create workspace
+{% endcall %}
+                {% endset %}
+{{ april.dropdown_menu(attrs={"x-teleport": "body", "class": "w-full"}, trigger=trigger_1, content=content_1) }}
+            {{ april.sidebar_input(attrs={"class": "mt-2 group-data-[collapsible=icon]:hidden", "placeholder": "Search..."}) }}
+        {% endset %}
+{% set content_2 %}
+            {% call april.sidebar_group() %}
+{% call april.sidebar_group_label() %}
+Workspace
+{% endcall %}
+                {% call april.sidebar_group_content() %}
+{% call april.sidebar_menu() %}
+{% call april.sidebar_menu_item() %}
+{% call april.sidebar_menu_button_link(active=true, attrs={"href": "#"}) %}
+<svg  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="7" height="9" x="3" y="3" rx="1"/>
+  <rect width="7" height="5" x="14" y="3" rx="1"/>
+  <rect width="7" height="9" x="14" y="12" rx="1"/>
+  <rect width="7" height="5" x="3" y="16" rx="1"/>
+</svg>
+                                <span>Overview</span>
+{% endcall %}
+{% endcall %}
+                        {% call april.sidebar_menu_item() %}
+{% call april.sidebar_menu_button_link(attrs={"href": "#"}) %}
+<svg  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/>
+  <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>
+</svg>
+                                <span>Inbox</span>
+                                {% call april.sidebar_menu_badge() %}
+12
+{% endcall %}
+{% endcall %}
+{% endcall %}
+                        {% call april.sidebar_menu_item() %}
+{% call april.sidebar_menu_button_link(attrs={"href": "#"}) %}
+<svg  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M8 2v3"/>
+  <path d="M16 2v3"/>
+  <rect x="3" y="3" width="18" height="18" rx="2"/>
+  <path d="M3 9h18"/>
+</svg>
+                                <span>Calendar</span>
+{% endcall %}
+{% endcall %}
+                        {% call april.sidebar_menu_item() %}
+{% call april.sidebar_menu_button_link(attrs={"href": "#"}) %}
+<svg  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M3 3v16a2 2 0 0 0 2 2h16"/>
+  <path d="m19 9-5 5-4-4-3 3"/>
+</svg>
+                                <span>Analytics</span>
+{% endcall %}
+{% endcall %}
+                        {% call april.sidebar_menu_item() %}
+{% call april.sidebar_menu_button_link(attrs={"href": "#"}) %}
+<svg  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/>
+  <path d="M8 10v4"/>
+  <path d="M12 10v2"/>
+  <path d="M16 10v6"/>
+</svg>
+                                <span>Projects</span>
+                                {% call april.sidebar_menu_badge() %}
+8
+{% endcall %}
+{% endcall %}
+{% endcall %}
+                        {% call april.sidebar_menu_item() %}
+{% call april.sidebar_menu_button_link(attrs={"href": "#"}) %}
+<svg  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+  <path d="M16 3.128a4 4 0 0 1 0 7.744"/>
+  <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+  <circle cx="9" cy="7" r="4"/>
+</svg>
+                                <span>Customers</span>
+{% endcall %}
+{% endcall %}
+{% endcall %}
+{% endcall %}
+{% endcall %}
+            {% call april.sidebar_group() %}
+{% call april.sidebar_group_label() %}
+Manage
+{% endcall %}
+                {% call april.sidebar_group_content() %}
+{% call april.sidebar_menu() %}
+{% call april.sidebar_menu_item() %}
+{% call april.sidebar_menu_button_link(attrs={"href": "#"}) %}
+<svg  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+  <path d="M16 3.128a4 4 0 0 1 0 7.744"/>
+  <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+  <circle cx="9" cy="7" r="4"/>
+</svg>
+                                <span>Team</span>
+{% endcall %}
+{% endcall %}
+                        {% call april.sidebar_menu_item() %}
+{% call april.sidebar_menu_button_link(attrs={"href": "#"}) %}
+<svg  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/>
+  <circle cx="12" cy="12" r="3"/>
+</svg>
+                                <span>Settings</span>
+{% endcall %}
+                            {% call april.sidebar_menu_action(showOnHover=true, attrs={"aria-label": "Settings actions"}) %}
+•••
+{% endcall %}
+{% endcall %}
+                        {% call april.sidebar_menu_item() %}
+{% call april.sidebar_menu_button_link(attrs={"href": "#"}) %}
+<svg  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="10"/>
+    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+    <path d="M12 17h.01"/>
+</svg>
+                                <span>Help center</span>
+{% endcall %}
+{% endcall %}
+                        {% call april.sidebar_menu_item() %}
+{% call april.sidebar_menu_button_link(attrs={"href": "#"}) %}
+<svg  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M3 5h.01"/>
+  <path d="M3 12h.01"/>
+  <path d="M3 19h.01"/>
+  <path d="M8 5h13"/>
+  <path d="M8 12h13"/>
+  <path d="M8 19h13"/>
+</svg>
+                                <span>Activity log</span>
+{% endcall %}
+{% endcall %}
+                        {% call april.sidebar_menu_item() %}
+{% call april.sidebar_menu_button_link(attrs={"href": "#"}) %}
+<svg  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M10 5H3"/>
+  <path d="M12 19H3"/>
+  <path d="M14 3v4"/>
+  <path d="M16 17v4"/>
+  <path d="M21 12h-9"/>
+  <path d="M21 19h-5"/>
+  <path d="M21 5h-7"/>
+  <path d="M8 10v4"/>
+  <path d="M8 12H3"/>
+</svg>
+                                <span>Preferences</span>
+{% endcall %}
+{% endcall %}
+{% endcall %}
+{% endcall %}
+{% endcall %}
+        {% endset %}
+{% set footer_1 %}
+            {% set trigger_2 %}
+                    {% call april.button(variant="ghost", size="none", attrs={"class": "h-10 w-full justify-start gap-2 px-2 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:justify-center"}) %}
+{{ april.avatar(attrs={"size": "sm"}, fallback="PD") }}
+                        <span class="min-w-0 text-left group-data-[collapsible=icon]:hidden"><span
+                                class="block truncate text-sm font-medium">Pedro Duarte</span><span
+                                class="block truncate text-xs text-muted-foreground">pedro@example.com</span></span>
+{% endcall %}
+                {% endset %}
+{% set content_3 %}
+                    {% call april.dropdown_menu_label() %}
+My account
+{% endcall %}
+                    {{ april.dropdown_menu_separator() }}
+                    {% call april.dropdown_menu_item() %}
+Profile
+{% endcall %}
+                    {% call april.dropdown_menu_item() %}
+Billing
+{% endcall %}
+                    {% call april.dropdown_menu_item() %}
+Sign out
+{% endcall %}
+                {% endset %}
+{{ april.dropdown_menu(attrs={"x-teleport": "body", "class": "w-full"}, trigger=trigger_2, content=content_3) }}
+        {% endset %}
+{% call april.sidebar(variant="floating", collapsible="icon", header=header_1, content=content_2, footer=footer_1) %}
+{{ april.sidebar_rail() }}
+{% endcall %}
+    {% call april.sidebar_inset() %}
+<header class="flex h-14 items-center justify-between border-b px-4">
+            <div class="flex items-center gap-2">
+                {{ april.sidebar_trigger() }}
+                <span class="text-sm text-muted-foreground">Overview</span>
+            </div>
+            {% call april.button(size="sm") %}
+<svg class="{{ "mr-2 size-4" }}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M5 12h14"/>
+  <path d="M12 5v14"/>
+</svg>New project
+{% endcall %}
+        </header>
+        <main class="space-y-6 p-4 lg:p-6">
+            <div>
+                <h2 class="text-2xl font-semibold tracking-tight">Good morning, Pedro</h2>
+                <p class="text-sm text-muted-foreground">Here is a summary of your workspace.</p>
+            </div>
+            <div class="grid gap-4 sm:grid-cols-2">
+                {% set content_4 %}
+                        <div class="text-2xl font-bold">$45,231.89</div>
+                        <p class="text-xs text-muted-foreground">+20.1% from last month</p>
+                    {% endset %}
+{{ april.card(title="Total revenue", title_attrs={"class": "text-sm font-medium"}, content=content_4) }}
+                {% set content_5 %}
+                        <div class="text-2xl font-bold">+2,350</div>
+                        <p class="text-xs text-muted-foreground">+180.1% from last month</p>
+                    {% endset %}
+{{ april.card(title="Subscriptions", title_attrs={"class": "text-sm font-medium"}, content=content_5) }}
+                {% set content_6 %}
+                        <div class="text-2xl font-bold">+12,234</div>
+                        <p class="text-xs text-muted-foreground">+19% from last month</p>
+                    {% endset %}
+{{ april.card(title="Sales", title_attrs={"class": "text-sm font-medium"}, content=content_6) }}
+                {% set content_7 %}
+                        <div class="text-2xl font-bold">+573</div>
+                        <p class="text-xs text-muted-foreground">+201 since last hour</p>
+                    {% endset %}
+{{ april.card(title="Active now", title_attrs={"class": "text-sm font-medium"}, content=content_7) }}
+            </div>
+        </main>
+{% endcall %}
+{% endcall %}

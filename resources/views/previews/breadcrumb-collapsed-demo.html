@@ -1,0 +1,23 @@
+{% import "april::ui" as april %}
+{% set list_1 %}
+        {% call april.breadcrumb_item() %}
+{% call april.breadcrumb_link(attrs={"href": "/"}) %}
+Home
+{% endcall %}
+{% endcall %}
+        {{ april.breadcrumb_separator() }}
+        {{ april.breadcrumb_elipsis() }}
+        {{ april.breadcrumb_separator() }}
+        {% call april.breadcrumb_item() %}
+{% call april.breadcrumb_link(attrs={"href": "/docs/1.x/components/accordion"}) %}
+Components
+{% endcall %}
+{% endcall %}
+        {{ april.breadcrumb_separator() }}
+        {% call april.breadcrumb_item() %}
+{% call april.breadcrumb_page() %}
+Breadcrumb
+{% endcall %}
+{% endcall %}
+    {% endset %}
+{{ april.breadcrumb(list=list_1) }}

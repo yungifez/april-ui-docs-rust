@@ -1,3 +1,0 @@
-{% from "april::chart" import chart %}
-{% from "april::chart-bar" import chart_bar %}
-{% call chart(label='Quarterly sales') %}{{ chart_bar(label='Q1', value=45) }}{{ chart_bar(label='Q2', value=72) }}{{ chart_bar(label='Q3', value=58) }}{% endcall %}

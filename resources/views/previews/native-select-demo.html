@@ -1,0 +1,8 @@
+{% import "april::ui" as april %}
+{% call april.native_select(attrs={"class": "w-72", "aria-label": "Fruit"}) %}
+<option value="apple">Apple</option>
+    <option value="banana">Banana</option>
+    <option value="blueberry">Blueberry</option>
+    <option value="grape">Grape</option>
+    <option value="pineapple">Pineapple</option>
+{% endcall %}

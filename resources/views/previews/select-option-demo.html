@@ -1,0 +1,15 @@
+{% import "april::ui" as april %}
+{% call april.select(name="fruit", attrs={"class": "w-72"}) %}
+{% call april.select_option(value="apple") %}
+Apple
+{% endcall %}
+    {% call april.select_option(value="banana", selected=true) %}
+Banana
+{% endcall %}
+    {% call april.select_option(value="blueberry") %}
+Blueberry
+{% endcall %}
+    {% call april.select_option(value="grape", disabled=true) %}
+Grape
+{% endcall %}
+{% endcall %}

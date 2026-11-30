@@ -1,0 +1,2 @@
+{% import "april::ui" as april %}
+{{ april.calendar(captionLayout="dropdown", showOutsideDays=false, showWeekNumber=true, fromYear=(dates["0"][:4]|int - 2), toYear=(dates["0"][:4]|int + 2), defaultMonth=(dates["0"][:7] ~ "-01"), attrs={"class": "rounded-md border"}) }}

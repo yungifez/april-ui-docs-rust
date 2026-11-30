@@ -1,0 +1,12 @@
+{% extends "docs::layout" %}
+{% import "april::ui" as april %}
+{% import "docs::helpers" as docs %}
+{% block content %}
+{{ docs.preview("context-menu-demo") }}{% raw %}
+<p>Put the context-menu target in the named <code>trigger</code> argument. Put the repeatable menu items in the named <code>content</code> slot. The caller block remains supported for existing code.</p>
+{% endraw %}{{ docs.code_block("block-78") }}{% raw %}
+<p>Use <code>context-menu-label</code> and <code>context-menu-separator</code> to organize larger menus. The menu closes after an item is selected, when Escape is pressed, or when the user clicks elsewhere.</p>
+<h2>Overriding Views</h2>
+<p>Copy a component template into <code>resources/views/vendor/april</code> to override the embedded package view. Keep only the overrides your application needs.</p>
+{% endraw %}
+{% endblock %}

@@ -6,6 +6,7 @@ export default defineConfig({
     webServer: {
         command: 'cargo run -- serve --host 127.0.0.1 --port 8788',
         url: 'http://127.0.0.1:8788',
+        reuseExistingServer: true,
         timeout: 120000,
         env: { APP_DEBUG: 'false', APP_URL: 'http://127.0.0.1:8788' },
     },

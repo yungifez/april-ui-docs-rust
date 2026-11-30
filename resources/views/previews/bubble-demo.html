@@ -1,0 +1,12 @@
+{% import "april::ui" as april %}
+{% call april.bubble_group(attrs={"class": "max-w-lg"}) %}
+{% call april.bubble(variant="secondary") %}
+Hey, are you free for a quick review?
+{% endcall %}
+    {% call april.bubble(align="end", reactions="👍") %}
+Yes. Send it over and I will take a look.
+{% endcall %}
+    {% call april.bubble(variant="outline") %}
+The updated dashboard is ready for feedback.
+{% endcall %}
+{% endcall %}

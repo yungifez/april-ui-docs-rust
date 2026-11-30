@@ -1,4 +1,0 @@
-{% from "april::select" import select %}
-{% from "april::select-option" import select_option %}
-{% set options %}{{ select_option('Apple', value='apple', selected=true) }}{{ select_option('Pear', value='pear') }}{{ select_option('Unavailable', value='none', disabled=true) }}{% endset %}
-{{ select(options, name='fruit') }}

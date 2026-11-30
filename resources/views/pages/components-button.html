@@ -1,0 +1,52 @@
+{% extends "docs::layout" %}
+{% import "april::ui" as april %}
+{% import "docs::helpers" as docs %}
+{% block content %}
+{{ docs.preview("button-demo") }}{% raw %}
+<h2>Button Link</h2>
+<p>The examples below also work with the button link component, which just uses an <code>a</code> tag under the hood</p>
+{% endraw %}{{ docs.preview("button-link-component-demo") }}{% raw %}
+<h2>Variant examples</h2>
+<p>The button component comes in multiple variants</p>
+<h3>Default</h3>
+{% endraw %}{{ docs.preview("button-demo") }}{% raw %}
+<hr>
+<h3>Secondary</h3>
+{% endraw %}{{ docs.preview("button-secondary-demo") }}{% raw %}
+<hr>
+<h3>Destructive</h3>
+{% endraw %}{{ docs.preview("button-destructive-demo") }}{% raw %}
+<hr>
+<h3>Outline</h3>
+{% endraw %}{{ docs.preview("button-outline-demo") }}{% raw %}
+<hr>
+<h3>Ghost</h3>
+{% endraw %}{{ docs.preview("button-ghost-demo") }}{% raw %}
+<hr>
+<h3>Link</h3>
+{% endraw %}{{ docs.preview("button-link-demo") }}{% raw %}
+<p>You can also use the none variant and style the button yourself</p>
+<h2>Size examples</h2>
+<p>The button component comes in multiple sizes</p>
+{% endraw %}{% set callout_content %}{% raw %}<p>These examples use Blade Lucide icons.</p>
+{% endraw %}{% endset %}{{ april.alert(description=callout_content, attrs={'class':'my-2'}) }}{% raw %}
+<hr>
+<h3>Default</h3>
+{% endraw %}{{ docs.preview("button-demo") }}{% raw %}
+<hr>
+<h3>Icon</h3>
+{% endraw %}{{ docs.preview("button-icon-demo") }}{% raw %}
+<hr>
+<h3>Small</h3>
+{% endraw %}{{ docs.preview("button-small-demo") }}{% raw %}
+<hr>
+<h3>Large</h3>
+{% endraw %}{{ docs.preview("button-large-demo") }}{% raw %}
+<h2>Overriding styles</h2>
+<p>A class you pass replaces the class it conflicts with, rather than sitting next to it. <code>size=&quot;icon&quot; class=&quot;h-7 w-7&quot;</code>
+gives you a 7 by 7 button, not a fight between two heights.</p>
+{% endraw %}{{ docs.code_block("block-31") }}{% raw %}
+<h2>Overriding Views</h2>
+<p>Copy a component template into <code>resources/views/vendor/april</code> to override the embedded package view. Keep only the overrides your application needs.</p>
+{% endraw %}
+{% endblock %}

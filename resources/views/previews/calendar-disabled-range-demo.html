@@ -1,0 +1,2 @@
+{% import "april::ui" as april %}
+{{ april.calendar(mode="single", disabled={"before": dates["0"], "after": dates["10"]}, attrs={"class": "rounded-md border"}) }}

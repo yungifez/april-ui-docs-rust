@@ -1,0 +1,26 @@
+{% import "april::ui" as april %}
+{% call april.sidebar_layout(attrs={"class": "min-h-[620px] border rounded-lg overflow-hidden"}) %}
+{% call april.sidebar_inset(attrs={"class": "p-4"}) %}
+{{ april.sidebar_trigger() }}
+        <p class="mt-4 text-sm text-muted-foreground">The sidebar sits on the right.</p>
+{% endcall %}
+    {% set header_1 %}
+            <span class="font-semibold px-2">Acme Inc</span>
+        {% endset %}
+{% set content_1 %}
+            {% call april.sidebar_group() %}
+{% call april.sidebar_group_content() %}
+{% call april.sidebar_menu() %}
+{% call april.sidebar_menu_item() %}
+{% call april.sidebar_menu_button_link(attrs={"href": "#"}) %}
+Inbox
+{% endcall %}
+{% endcall %}
+{% endcall %}
+{% endcall %}
+{% endcall %}
+        {% endset %}
+{% call april.sidebar(side="right", header=header_1, content=content_1) %}
+{{ april.sidebar_rail() }}
+{% endcall %}
+{% endcall %}

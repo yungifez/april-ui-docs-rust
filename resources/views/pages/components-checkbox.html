@@ -1,0 +1,12 @@
+{% extends "docs::layout" %}
+{% import "april::ui" as april %}
+{% import "docs::helpers" as docs %}
+{% block content %}
+{{ docs.preview("checkbox-demo") }}{% raw %}
+<p>The checkbox is a styled input. Use a label with a matching <code>for</code> and <code>id</code> so the complete control remains easy to use with a pointer or keyboard.</p>
+{% endraw %}{{ docs.code_block("block-67") }}{% raw %}
+<p>All native input attributes, including <code>checked</code>, <code>disabled</code>, <code>required</code>, and <code>value</code>, are passed through.</p>
+<h2>Overriding Views</h2>
+<p>Copy a component template into <code>resources/views/vendor/april</code> to override the embedded package view. Keep only the overrides your application needs.</p>
+{% endraw %}
+{% endblock %}

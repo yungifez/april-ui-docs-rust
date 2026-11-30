@@ -1,0 +1,22 @@
+{% import "april::ui" as april %}
+<div class="space-y-4">
+    {% call april.button_group(attrs={"aria-label": "Text alignment"}) %}
+{% call april.button(variant="outline") %}
+Left
+{% endcall %}
+        {% call april.button(variant="outline") %}
+Center
+{% endcall %}
+        {% call april.button(variant="outline") %}
+Right
+{% endcall %}
+{% endcall %}
+    {% call april.button_group(orientation="vertical", attrs={"aria-label": "Actions"}) %}
+{% call april.button(variant="outline") %}
+Archive
+{% endcall %}
+        {% call april.button(variant="outline") %}
+Report
+{% endcall %}
+{% endcall %}
+</div>

@@ -1,0 +1,7 @@
+{% import "april::ui" as april %}
+<div class="flex items-center space-x-2">
+    {{ april.input(type="checkbox", attrs={"id": "accept"}) }}
+    {% call april.label(attrs={"for": "accept"}) %}
+Accept terms and conditions
+{% endcall %}
+</div>

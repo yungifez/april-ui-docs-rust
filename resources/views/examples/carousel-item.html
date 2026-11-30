@@ -1,7 +1,0 @@
-{% from "april::carousel" import carousel %}
-{% from "april::carousel-item" import carousel_item %}
-{% call carousel(label='Featured slides') %}
-{% for label in ['First slide','Second slide','Third slide'] %}
-{% call carousel_item() %}<div class="flex h-48 items-center justify-center rounded-lg border bg-muted">{{ label }}</div>{% endcall %}
-{% endfor %}
-{% endcall %}

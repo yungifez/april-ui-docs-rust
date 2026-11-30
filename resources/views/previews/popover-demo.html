@@ -1,0 +1,43 @@
+{% import "april::ui" as april %}
+{% set trigger_1 %}
+        {% call april.button(variant="outline") %}
+Open popover
+{% endcall %}
+    {% endset %}
+{% set content_1 %}
+        <div class="grid gap-4">
+            <div class="space-y-2">
+                <h4 class="font-medium leading-none">Dimensions</h4>
+                <p class="text-sm text-muted-foreground">
+                    Set the dimensions for the layer.
+                </p>
+            </div>
+            <div class="grid gap-2">
+                <div class="grid grid-cols-3 items-center gap-4">
+                    {% call april.label(attrs={"for": "width"}) %}
+Width
+{% endcall %}
+                    {{ april.input(attrs={"id": "width", "value": "100%", "class": "col-span-2 h-8"}) }}
+                </div>
+                <div class="grid grid-cols-3 items-center gap-4">
+                    {% call april.label(attrs={"for": "maxWidth"}) %}
+Max. width
+{% endcall %}
+                    {{ april.input(attrs={"id": "maxWidth", "value": "300px", "class": "col-span-2 h-8"}) }}
+                </div>
+                <div class="grid grid-cols-3 items-center gap-4">
+                    {% call april.label(attrs={"for": "height"}) %}
+Height
+{% endcall %}
+                    {{ april.input(attrs={"id": "height", "value": "25px", "class": "col-span-2 h-8"}) }}
+                </div>
+                <div class="grid grid-cols-3 items-center gap-4">
+                    {% call april.label(attrs={"for": "maxHeight"}) %}
+Max. height
+{% endcall %}
+                    {{ april.input(attrs={"id": "maxHeight", "value": "none", "class": "col-span-2 h-8"}) }}
+                </div>
+            </div>
+        </div>
+    {% endset %}
+{{ april.popover(attrs={"x-teleport": "body"}, trigger=trigger_1, content=content_1, content_attrs={"class": "w-80"}) }}

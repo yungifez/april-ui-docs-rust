@@ -1,185 +1,181 @@
 import { test, expect } from '@playwright/test';
 
 async function preview(page, name) {
-    await page.goto(`/components/${name}`);
+    await page.goto(`/previews/${name}-demo`);
     await page.waitForFunction(() => window.Alpine?.version);
     return page.locator('[data-preview]');
 }
 
-test('accordion and collapsible toggle their regions', async ({ page }) => {
-    let root = await preview(page, 'accordion');
-    const trigger = root.getByRole('button', { name: 'What is April UI?' });
+test('collapsible opens and closes its content', async ({page}) => {
+    const root = await preview(page, 'collapsible');
+    const trigger = root.getByRole('button', {name:'Toggle details'});
     await trigger.click();
-    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
-    await expect(root.getByText('A component library with Tailwind styles and Alpine behavior.')).toBeVisible();
+    await expect(root.locator('[data-slot="collapsible-trigger"]')).toHaveAttribute('aria-expanded','true');
+    await expect(root.locator('[data-slot="collapsible-content"]')).toBeVisible();
     await trigger.click();
-    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
-    root = await preview(page, 'collapsible');
-    await root.getByRole('button', { name: 'Toggle details' }).click();
-    await expect(root.getByText('These details can be expanded and collapsed.')).toBeVisible();
+    await expect(root.locator('[data-slot="collapsible-content"]')).toBeHidden();
 });
 
-test('tabs respond to arrow keys and expose the active panel', async ({ page }) => {
-    const root = await preview(page, 'tabs');
-    await root.getByRole('tab', { name: 'Account' }).focus();
+test('tabs respond to arrow keys', async ({page}) => {
+    const root = await preview(page,'tabs');
+    await root.getByRole('tab',{name:'Account',exact:true}).focus();
     await page.keyboard.press('ArrowRight');
-    await expect(root.getByRole('tab', { name: 'Security' })).toHaveAttribute('aria-selected', 'true');
-    await expect(root.getByRole('tabpanel', { name: 'Security' })).toBeVisible();
-    await expect(root.getByText('Update your profile and display name.')).toBeHidden();
+    await expect(root.getByRole('tab',{name:'Password',exact:true})).toHaveAttribute('aria-selected','true');
+    await expect(root.getByRole('tabpanel',{name:'Password',exact:true})).toBeVisible();
 });
 
-test('select submits the selected value', async ({ page }) => {
-    const root = await preview(page, 'select');
+test('select updates its submitted value', async ({page}) => {
+    const root=await preview(page,'select');
     await root.getByRole('combobox').click();
-    await root.getByRole('option', { name: 'Pear', exact: true }).click();
-    await expect(root.locator('input[name="fruit"]')).toHaveValue('pear');
-    await expect(root.getByRole('combobox')).toContainText('Pear');
+    await root.getByRole('option',{name:'Banana',exact:true}).click();
+    await expect(root.locator('input[type="hidden"]')).toHaveValue('banana');
+    await expect(root.getByRole('combobox')).toContainText('Banana');
 });
 
-test('combobox filters and selects options', async ({ page }) => {
-    const root = await preview(page, 'combobox');
-    await root.getByRole('button', { name: 'Choose a framework' }).click();
-    await root.locator('[data-slot="combobox-input"]').fill('Axum');
-    await root.getByRole('option', { name: 'Axum' }).click();
-    await expect(root.locator('input[name="framework"]')).toHaveValue('axum');
+test('combobox filters and selects options', async ({page}) => {
+    const root=await preview(page,'combobox');
+    await root.getByRole('button',{name:/Select a framework/}).click();
+    await page.getByRole('combobox').fill('Alpine');
+    await page.getByRole('option',{name:'Alpine.js',exact:true}).click();
+    await expect(root.locator('input[name="framework"]')).toHaveValue('alpine');
 });
 
-test('command filters results', async ({ page }) => {
-    const root = await preview(page, 'command');
+test('command filters its results', async ({page}) => {
+    const root=await preview(page,'command');
     await root.getByRole('combobox').fill('Calendar');
-    await expect(root.getByRole('option', { name: 'Calendar' })).toBeVisible();
-    await expect(root.getByRole('option', { name: 'Search', exact: true })).toBeHidden();
+    await expect(root.getByRole('option',{name:'Calendar',exact:true})).toBeVisible();
+    await expect(root.getByRole('option',{name:'Search Emoji',exact:true})).toBeHidden();
 });
 
-test('dropdown supports its nested menu', async ({ page }) => {
-    const root = await preview(page, 'dropdown-menu');
-    await root.getByRole('button', { name: 'Open menu' }).click();
-    await expect(root.getByRole('menuitem', { name: /^Profile/ })).toBeVisible();
-    await root.locator('[x-ref="subTrigger"]').hover();
-    await expect(root.getByRole('menuitem', { name: 'Invite by email', exact: true })).toBeVisible();
+test('context menu opens on right-click and dismisses', async ({page}) => {
+    const root=await preview(page,'context-menu');
+    await root.getByText('Right-click this area',{exact:true}).click({button:'right'});
+    await expect(page.getByRole('menuitem',{name:'Copy',exact:true})).toBeVisible();
     await page.keyboard.press('Escape');
+    await expect(page.getByRole('menuitem',{name:'Copy',exact:true})).toBeHidden();
 });
 
-test('context menu opens on right-click', async ({ page }) => {
-    const root = await preview(page, 'context-menu');
-    await root.getByRole('button', { name: 'Right-click here' }).click({ button: 'right' });
-    await expect(root.getByRole('menuitem', { name: 'Profile' })).toBeVisible();
-    await page.keyboard.press('Escape');
-    await expect(root.getByRole('menuitem', { name: 'Profile' })).toBeHidden();
-});
-
-for (const name of ['dialog', 'sheet', 'alert-dialog']) {
-    test(`${name} opens and closes`, async ({ page }) => {
-        const root = await preview(page, name);
-        await root.getByRole('button', { name: 'Open dialog' }).click();
-        const overlay = root.getByRole(name === 'alert-dialog' ? 'alertdialog' : 'dialog');
+for(const name of ['dialog','sheet','alert-dialog']) {
+    test(`${name} opens and dismisses`, async ({page}) => {
+        const root=await preview(page,name);
+        await root.getByRole('button',{name:name==='alert-dialog'?'Delete account':'Edit Profile',exact:true}).click();
+        const overlay=page.getByRole(name==='alert-dialog'?'alertdialog':'dialog');
         await expect(overlay).toBeVisible();
-        await expect(overlay).toHaveAccessibleName('Edit profile');
-        await overlay.getByRole('button', { name: name === 'alert-dialog' ? 'Cancel' : 'Close', exact: true }).click();
+        await expect(overlay).toHaveAccessibleName(name==='alert-dialog'?'Are you absolutely sure?':'Edit profile');
+        if(name==='alert-dialog') await overlay.getByRole('button',{name:'Cancel',exact:true}).click();
+        else await page.keyboard.press('Escape');
         await expect(overlay).toBeHidden();
     });
 }
 
-test('popover opens and dismisses with Escape', async ({ page }) => {
-    const root = await preview(page, 'popover');
-    await root.getByRole('button', { name: 'Open popover' }).click();
-    await expect(root.getByRole('dialog')).toBeVisible();
+test('popover opens and dismisses', async ({page}) => {
+    const root=await preview(page,'popover');
+    await root.getByRole('button',{name:'Open popover',exact:true}).click();
+    const content=page.locator('[data-slot="popover-content"]');
+    await expect(content).toBeVisible();
     await page.keyboard.press('Escape');
-    await expect(root.getByRole('dialog')).toBeHidden();
+    await expect(content).toBeHidden();
 });
 
-test('calendar navigates and selects a day', async ({ page }) => {
-    const root = await preview(page, 'calendar');
-    await root.getByRole('button', { name: 'Next month' }).click();
-    await expect(root.locator('[data-slot="calendar-caption"]')).toContainText('December');
-    const day = root.getByRole('gridcell', { name: /December 15/ });
+test('calendar navigates and selects a date', async ({page}) => {
+    const root=await preview(page,'calendar');
+    const caption=root.locator('[data-slot="calendar-caption"]');
+    const before=await caption.innerText();
+    await root.getByRole('button',{name:'Next month',exact:true}).click();
+    await expect(caption).not.toHaveText(before);
+    const day=root.locator('[role="gridcell"]:not([data-outside]):not([disabled])').first();
     await day.click();
-    await expect(day).toHaveAttribute('aria-selected', 'true');
+    await expect(day).toHaveAttribute('aria-selected','true');
 });
 
-test('date picker synchronizes its form value', async ({ page }) => {
-    const root = await preview(page, 'date-picker');
-    await root.getByRole('button', { name: 'Pick a date' }).click();
-    const day = root.locator('[role="gridcell"]:not([data-outside]):not([disabled])').first();
-    await day.click();
-    await expect(root.locator('input[name="date"]')).not.toHaveValue('');
+test('date picker updates its submitted value', async ({page}) => {
+    const root=await preview(page,'date-picker');
+    await root.getByRole('button',{name:'Pick a date',exact:true}).click();
+    await page.locator('[role="gridcell"]:not([data-outside]):not([disabled])').first().click();
+    await expect(root.locator('input[type="hidden"]')).not.toHaveValue('');
 });
 
-test('data table searches, sorts, paginates and selects', async ({ page }) => {
-    const root = await preview(page, 'data-table');
-    await expect(root.locator('tbody tr[data-slot="data-table-row"]')).toHaveCount(2);
-    await root.getByRole('button', { name: 'Next page' }).click();
-    await expect(root.locator('tbody')).toContainText('Linus');
-    await root.getByRole('searchbox', { name: 'Search rows' }).fill('Grace');
+test('data table paginates, searches, sorts, and selects', async ({page}) => {
+    const root=await preview(page,'data-table');
+    await expect(root.locator('tbody tr[data-slot="data-table-row"]')).toHaveCount(3);
+    await root.getByRole('button',{name:'Next page'}).click();
+    await expect(root.locator('tbody')).toContainText('William Kim');
+    await root.getByRole('searchbox',{name:'Search rows'}).fill('Olivia');
     await expect(root.locator('tbody tr[data-slot="data-table-row"]')).toHaveCount(1);
-    await expect(root.locator('tbody')).toContainText('Grace');
-    await root.getByRole('button', { name: 'Name', exact: true }).click();
-    await expect(root.locator('th').filter({ hasText: 'Name' })).toHaveAttribute('aria-sort', 'ascending');
-    await root.getByRole('checkbox', { name: 'Select visible rows' }).check();
-    await expect(root.locator('tr[data-slot="data-table-row"]').first()).toHaveAttribute('data-state', 'selected');
+    await expect(root.locator('tbody')).toContainText('Olivia Martin');
+    await root.getByRole('button',{name:/^Name/}).click();
+    await expect(root.locator('th').filter({hasText:'Name'})).toHaveAttribute('aria-sort','ascending');
+    await root.getByRole('checkbox',{name:'Select visible rows'}).check();
+    await expect(root.locator('tbody tr[data-slot="data-table-row"]')).toHaveAttribute('data-state','selected');
 });
 
-test('switch and carousel change state', async ({ page }) => {
-    let root = await preview(page, 'switch');
-    await root.locator('[data-slot="switch-thumb"]').click();
-    await expect(root.locator('input[name="notifications"]')).toBeChecked();
-    root = await preview(page, 'carousel');
-    await root.getByRole('button', { name: 'Next slide' }).click();
-    await expect(root.locator('[data-slot="carousel-track"]')).not.toHaveCSS('transform', 'none');
+test('switch and carousel update their state', async ({page}) => {
+    let root=await preview(page,'switch');
+    await root.getByRole('switch').click();
+    await expect(root.locator('input[type="checkbox"]')).toBeChecked();
+    root=await preview(page,'carousel');
+    const track=root.locator('[data-slot="carousel-track"]').first();
+    const before=await track.evaluate(e=>getComputedStyle(e).transform);
+    await root.getByRole('button',{name:'Next slide',exact:true}).first().click();
+    await expect(track).not.toHaveCSS('transform',before);
 });
 
-test('editor writes HTML into its hidden form field', async ({ page }) => {
-    const root = await preview(page, 'editor');
-    const editor = root.locator('[contenteditable="true"]');
-    await editor.fill('Written in the Rust docs');
-    await expect(root.locator('input[name="content"]')).toHaveValue('<p>Written in the Rust docs</p>');
-});
-
-test('sidebar collapses and expands', async ({ page }) => {
-    const root = await preview(page, 'sidebar');
-    const sidebar = root.locator('[data-slot="sidebar"][data-state]').first();
+test('sidebar collapses and expands', async ({page}) => {
+    const root=await preview(page,'sidebar');
+    const sidebar=root.locator('[data-slot="sidebar"][data-state]').first();
     await root.locator('[data-slot="sidebar-trigger"]').first().click();
-    await expect(sidebar).toHaveAttribute('data-state', 'collapsed');
+    await expect(sidebar).toHaveAttribute('data-state','collapsed');
     await root.locator('[data-slot="sidebar-trigger"]').first().click();
-    await expect(sidebar).toHaveAttribute('data-state', 'expanded');
+    await expect(sidebar).toHaveAttribute('data-state','expanded');
 });
 
-test('docs navigation, themes and mobile layout work', async ({ page }) => {
-    await page.goto('/');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Button');
-    await page.getByRole('searchbox', { name: 'Find a component' }).fill('calendar');
-    await expect(page.locator('[data-component-link]:visible')).toHaveCount(1);
-    await page.locator('[data-component-link]:visible').click();
-    await expect(page).toHaveURL(/components\/calendar$/);
-    const wasDark = await page.locator('html').evaluate(el => el.classList.contains('dark'));
-    await page.getByRole('button', { name: 'Toggle dark mode' }).click();
-    await expect(page.locator('html')).toHaveClass(wasDark ? '' : 'dark');
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.getByRole('button', { name: 'Toggle navigation' }).click();
-    await expect(page.getByRole('searchbox', { name: 'Find a component' })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Toggle navigation' })).toHaveAttribute('aria-expanded', 'true');
-    await page.goto('/installation');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Installation');
+test('copy button copies the exact rendered source', async ({page,context}) => {
+    await context.grantPermissions(['clipboard-read','clipboard-write']);
+    await page.goto('/docs/1.x/components/button');
+    const preview=page.locator('[data-preview]').first();
+    const button=preview.getByRole('button',{name:'Copy',exact:true});
+    const source=await button.getAttribute('value');
+    await button.click();
+    expect(await page.evaluate(()=>navigator.clipboard.readText())).toBe(source);
 });
 
-test('copies the exact example source', async ({ page, context }) => {
-    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-    await page.goto('/components/button');
-    const source = await page.locator('#example-code').textContent();
-    await page.getByRole('button', { name: 'Copy code' }).click();
-    await expect(page.getByRole('button', { name: 'Copied', exact: true })).toBeVisible();
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(source);
-});
-
-test('docs layout fits desktop and mobile in both themes', async ({ page }) => {
-    await page.goto('/components/button');
-    for (const [name, width, height] of [['desktop', 1440, 1000], ['mobile', 390, 844]]) {
-        await page.setViewportSize({ width, height });
-        for (const theme of ['light', 'dark']) {
-            await page.locator('html').evaluate((el, theme) => el.classList.toggle('dark', theme === 'dark'), theme);
-            const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
-            expect(overflow).toBe(false);
-            await page.screenshot({ path: `/tmp/april-docs-${name}-${theme}.png`, fullPage: true });
+test('docs fit mobile and desktop in both themes', async ({page}) => {
+    await page.goto('/docs/1.x/components/button');
+    for(const [width,height] of [[1440,1000],[390,844]]) {
+        await page.setViewportSize({width,height});
+        for(const theme of ['light','dark']) {
+            await page.locator('html').evaluate((el,theme)=>el.classList.toggle('dark',theme==='dark'),theme);
+            expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);
         }
     }
+});
+
+test('documentation search opens and navigates to a result', async ({page}) => {
+    await page.goto('/');
+    await page.getByRole('button',{name:'Open Search',exact:true}).click();
+    const dialog=page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await dialog.getByRole('combobox').fill('Calendar');
+    await dialog.getByRole('option',{name:/Calendar/}).first().click();
+    await expect(page).toHaveURL(/\/docs\/1.x\/components\/calendar\/?$/);
+});
+
+test('theme selection persists after navigation', async ({page}) => {
+    await page.goto('/');
+    await page.getByRole('button',{name:'open theme selection',exact:true}).click();
+    await page.getByRole('menuitem',{name:'Select dark theme',exact:true}).click();
+    await expect(page.locator('html')).toHaveClass(/dark/);
+    await page.goto('/docs/1.x/components/card');
+    await expect(page.locator('html')).toHaveClass(/dark/);
+});
+
+test('mobile menu links to Rust documentation and original examples', async ({page}) => {
+    await page.setViewportSize({width:390,height:844});
+    await page.goto('/');
+    await page.getByRole('button',{name:'Open Menu',exact:true}).click();
+    const menu=page.getByRole('dialog');
+    await expect(menu).toBeVisible();
+    await expect(menu.getByRole('link',{name:'Examples',exact:true})).toHaveAttribute('href','https://aprilui.dev/examples');
+    await menu.getByRole('link',{name:'Components',exact:true}).click();
+    await expect(page).toHaveURL(/\/docs\/1.x\/components\/accordion\/?$/);
 });

@@ -1,0 +1,115 @@
+{% import "april::ui" as april %}
+<div class="grid grid-cols-2 gap-2">
+    {% set trigger_1 %}
+            {% call april.button(variant="outline", attrs={"class": "w-full justify-center"}) %}
+Top
+{% endcall %}
+        {% endset %}
+{% set content_1 %}
+            {{ april.sheet_header(title="Edit profile", description="Make changes to your profile here. Click save when you're done.") }}
+            <div class="grid gap-4 py-4">
+                <div class="grid grid-cols-4 items-center gap-4">
+                    {% call april.label(attrs={"for": "name-1-top", "class": "text-right"}) %}
+Name
+{% endcall %}
+                    {{ april.input(attrs={"id": "name-1-top", "value": "Pedro Duarte", "class": "col-span-3"}) }}
+                </div>
+                <div class="grid grid-cols-4 items-center gap-4">
+                    {% call april.label(attrs={"class": "text-right", "for": "username-1-top", "class": "text-right"}) %}
+Username
+{% endcall %}
+                    {{ april.input(attrs={"class": "col-span-3", "id": "username-1-top", "value": "@peduarte"}) }}
+                </div>
+            </div>
+            {% call april.sheet_footer() %}
+{% call april.button(attrs={"class": "justify-center"}) %}
+Save changes
+{% endcall %}
+{% endcall %}
+        {% endset %}
+{{ april.sheet(attrs={"dismissable": true}, trigger=trigger_1, content=content_1, content_attrs={"side": "top"}) }}
+    {% set trigger_2 %}
+            {% call april.button(variant="outline", attrs={"class": "w-full justify-center"}) %}
+Right
+{% endcall %}
+        {% endset %}
+{% set content_2 %}
+            {{ april.sheet_header(title="Edit profile", description="Make changes to your profile here. Click save when you're done.") }}
+            <div class="grid gap-4 py-4">
+                <div class="grid grid-cols-4 items-center gap-4">
+                    {% call april.label(attrs={"for": "name-1-right", "class": "text-right"}) %}
+Name
+{% endcall %}
+                    {{ april.input(attrs={"id": "name-1-right", "value": "Pedro Duarte", "class": "col-span-3"}) }}
+                </div>
+                <div class="grid grid-cols-4 items-center gap-4">
+                    {% call april.label(attrs={"class": "text-right", "for": "username-1-right", "class": "text-right"}) %}
+Username
+{% endcall %}
+                    {{ april.input(attrs={"class": "col-span-3", "id": "username-1-right", "value": "@peduarte"}) }}
+                </div>
+            </div>
+            {% call april.sheet_footer() %}
+{% call april.button(attrs={"class": "justify-center"}) %}
+Save changes
+{% endcall %}
+{% endcall %}
+        {% endset %}
+{{ april.sheet(attrs={"dismissable": true}, trigger=trigger_2, content=content_2, content_attrs={"side": "right"}) }}
+    {% set trigger_3 %}
+            {% call april.button(variant="outline", attrs={"class": "w-full justify-center"}) %}
+Bottom
+{% endcall %}
+        {% endset %}
+{% set content_3 %}
+            {{ april.sheet_header(title="Edit profile", description="Make changes to your profile here. Click save when you're done.") }}
+            <div class="grid gap-4 py-4">
+                <div class="grid grid-cols-4 items-center gap-4">
+                    {% call april.label(attrs={"for": "name-1-bottom", "class": "text-right"}) %}
+Name
+{% endcall %}
+                    {{ april.input(attrs={"id": "name-1-bottom", "value": "Pedro Duarte", "class": "col-span-3"}) }}
+                </div>
+                <div class="grid grid-cols-4 items-center gap-4">
+                    {% call april.label(attrs={"class": "text-right", "for": "username-1-bottom", "class": "text-right"}) %}
+Username
+{% endcall %}
+                    {{ april.input(attrs={"class": "col-span-3", "id": "username-1-bottom", "value": "@peduarte"}) }}
+                </div>
+            </div>
+            {% call april.sheet_footer() %}
+{% call april.button(attrs={"class": "justify-center"}) %}
+Save changes
+{% endcall %}
+{% endcall %}
+        {% endset %}
+{{ april.sheet(attrs={"dismissable": true}, trigger=trigger_3, content=content_3, content_attrs={"side": "bottom"}) }}
+    {% set trigger_4 %}
+            {% call april.button(variant="outline", attrs={"class": "w-full justify-center"}) %}
+Left
+{% endcall %}
+        {% endset %}
+{% set content_4 %}
+            {{ april.sheet_header(title="Edit profile", description="Make changes to your profile here. Click save when you're done.") }}
+            <div class="grid gap-4 py-4">
+                <div class="grid grid-cols-4 items-center gap-4">
+                    {% call april.label(attrs={"for": "name-1-left", "class": "text-right"}) %}
+Name
+{% endcall %}
+                    {{ april.input(attrs={"id": "name-1-left", "value": "Pedro Duarte", "class": "col-span-3"}) }}
+                </div>
+                <div class="grid grid-cols-4 items-center gap-4">
+                    {% call april.label(attrs={"class": "text-right", "for": "username-1-left", "class": "text-right"}) %}
+Username
+{% endcall %}
+                    {{ april.input(attrs={"class": "col-span-3", "id": "username-1-left", "value": "@peduarte"}) }}
+                </div>
+            </div>
+            {% call april.sheet_footer() %}
+{% call april.button(attrs={"class": "justify-center"}) %}
+Save changes
+{% endcall %}
+{% endcall %}
+        {% endset %}
+{{ april.sheet(attrs={"dismissable": true}, trigger=trigger_4, content=content_4, content_attrs={"side": "left"}) }}
+</div>

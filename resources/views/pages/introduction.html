@@ -1,0 +1,16 @@
+{% extends "docs::layout" %}
+{% import "april::ui" as april %}
+{% import "docs::helpers" as docs %}
+{% block content %}
+{% raw %}<p>April UI Rust brings April UI components to Laravel Rust 0.1.0. Render views with MiniJinja, style them with Tailwind CSS 4, and keep browser interactions in Alpine.js.</p>
+<p>This is an early POC release. The library and framework APIs can change. Livewire integration and PHP tooling are not included.</p>
+<h2>Get started</h2>
+<p>Follow the <a href="/docs/1.x/installation">installation guide</a>, then open a component page to test its live preview and copy its MiniJinja source.</p>
+<h2>Compose components</h2>
+<p>Import <code>april::ui</code> as <code>april</code>. Use a native <code>{% call %}</code> block for nested content. Pass auxiliary regions such as <code>trigger</code>, <code>title</code>, and <code>description</code> as direct arguments. Use <code>{% set %}</code> to capture markup for those arguments.</p>
+<h2>Included components</h2>
+<p>The port includes 109 component templates with Alpine interactions, attribute forwarding, Tailwind class merging, and separate editor assets. The component pages follow the original April UI documentation layout.</p>
+<h2>Original April UI</h2>
+<p><a href="https://aprilui.dev/examples">Examples</a>, <a href="https://aprilui.dev/blocks">Blocks</a>, <a href="https://aprilui.dev/customize">Customize</a>, and <a href="https://aprilui.dev/showcase/skuul">Skuul</a> open the original PHP site's pages. Their source targets the PHP package.</p>
+{% endraw %}
+{% endblock %}

@@ -1,0 +1,66 @@
+name: Docs
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: april-ui-docs-rust
+      - uses: actions/checkout@v4
+        with:
+          repository: yungifez/april-ui-rust
+          path: april-ui-rust
+      - uses: dtolnay/rust-toolchain@1.99.0
+        with:
+          components: rustfmt, clippy
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: april-ui-docs-rust
+      - run: npm ci && npm run build
+        working-directory: april-ui-rust
+      - run: npm ci && npm run build
+        working-directory: april-ui-docs-rust
+      - run: cargo fmt --check && cargo clippy --locked --all-targets -- -D warnings && cargo test --locked
+        working-directory: april-ui-docs-rust
+      - run: |
+          cp .env.example .env
+          cargo run -- key:generate
+          cargo run -- serve --host 127.0.0.1 --port 8788 > /tmp/april-docs.log 2>&1 &
+          for attempt in $(seq 1 60); do
+            curl --fail --silent http://127.0.0.1:8788/ > /dev/null && break
+            sleep 1
+          done
+          npx playwright install --with-deps chromium
+          npm run test:browser
+          EXPORT_BASE=/april-ui-docs-rust npm run export:static
+        working-directory: april-ui-docs-rust
+        env:
+          APP_DEBUG: 'false'
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: april-ui-docs-rust/site
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

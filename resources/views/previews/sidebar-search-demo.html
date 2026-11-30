@@ -1,0 +1,23 @@
+{% import "april::ui" as april %}
+{% set header_1 %}
+        {{ april.sidebar_input(attrs={"name": "search", "placeholder": "Search the docs..."}) }}
+    {% endset %}
+{% set content_1 %}
+        {% call april.sidebar_group() %}
+{% call april.sidebar_group_content() %}
+{% call april.sidebar_menu() %}
+{% call april.sidebar_menu_item() %}
+{% call april.sidebar_menu_button_link(attrs={"href": "#"}) %}
+Installation
+{% endcall %}
+{% endcall %}
+                    {% call april.sidebar_menu_item() %}
+{% call april.sidebar_menu_button_link(attrs={"href": "#"}) %}
+Theming
+{% endcall %}
+{% endcall %}
+{% endcall %}
+{% endcall %}
+{% endcall %}
+    {% endset %}
+{{ april.sidebar(collapsible="none", attrs={"class": "w-64 border rounded-lg"}, header=header_1, content=content_1) }}

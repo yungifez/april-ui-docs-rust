@@ -1,0 +1,10 @@
+{% import "april::ui" as april %}
+{% set team = [{"id": 1, "name": "Olivia Martin", "email": "olivia@example.com", "role": "Owner", "status": "Active"}, {"id": 2, "name": "Jackson Lee", "email": "jackson@example.com", "role": "Developer", "status": "Active"}, {"id": 3, "name": "Isabella Nguyen", "email": "isabella@example.com", "role": "Designer", "status": "Invited"}, {"id": 4, "name": "William Kim", "email": "william@example.com", "role": "Support", "status": "Active"}] %}
+{% set columns = [{"key": "name", "label": "Name", "sortable": true}, {"key": "email", "label": "Email", "sortable": true}, {"key": "role", "label": "Role", "sortable": true}, {"key": "status", "label": "Status"}] %}
+{% set cellStatus_1 %}
+        <span class="rounded-full bg-emerald-500/15 px-2 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-300" x-text="row.status"></span>
+    {% endset %}
+{% set actions_1 %}
+        {{ april.button(size="sm", variant="ghost", attrs={"x-text": "`Edit ${row.name}`"}) }}
+    {% endset %}
+{{ april.data_table(data=team, columns=columns, searchable=true, selectable=true, paginated=true, perPage=3, caption="A list of your team members and their roles.", actions=actions_1, cellSlots={"status": cellStatus_1}) }}

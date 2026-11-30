@@ -1,0 +1,6 @@
+{% import "april::ui" as april %}
+{% call april.accordion(type="multiple", attrs={"class": "w-full md:w-[70%]"}) %}
+{{ april.accordion_item(trigger="What is April UI", content="April UI is a set of styled laravel blade components that takes inspiration from shadCN.") }}
+    {{ april.accordion_item(trigger="What Technology is it built with?", content="It is built using Laravel blade, tailwind CSS, and alpine JS.") }}
+    {{ april.accordion_item(trigger="Did any other library inspire this project?", content="Yes. A lot of code was borrowed from Pines UI, and some ideas were gotten from Mary UI.") }}
+{% endcall %}
