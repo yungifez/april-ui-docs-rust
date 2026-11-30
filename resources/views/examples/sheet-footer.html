@@ -1,0 +1,11 @@
+{% from "april::sheet" import sheet %}
+{% from "april::sheet-header" import sheet_header %}
+{% from "april::sheet-footer" import sheet_footer %}
+{% from "april::button" import button %}
+{% set trigger %}{{ button('Open dialog', variant='outline') }}{% endset %}
+{% set content %}
+{{ sheet_header(slots={'title':'Edit profile','description':'Try the controls, then close the dialog.'}) }}
+<label class="grid gap-2">Display name<input class="rounded-md border p-2" name="name" value="April"></label>
+{% call sheet_footer() %}{{ button('Save changes') }}{% endcall %}
+{% endset %}
+{{ sheet(slots={'trigger':trigger,'content':content}, attrs={'dismissable':true}, slot_attrs={'content':{'side':'right'}}) }}

@@ -1,0 +1,4 @@
+@import "tailwindcss";
+@import "../../april-ui-rust/resources/theme.css";
+@source "./views/**/*.html";
+[x-cloak] { display: none !important; }

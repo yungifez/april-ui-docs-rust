@@ -1,0 +1,6 @@
+{% from "april::button-group-text" import button_group_text %}
+{% from "april::button" import button %}
+{% from "april::button-group" import button_group %}
+{% from "april::button-group-text" import button_group_text %}
+{% from "april::button-group-separator" import button_group_separator %}
+{% call button_group() %}{{ button('Previous', variant='outline') }}{{ button_group_separator() }}{{ button_group_text('Page 1') }}{{ button_group_separator() }}{{ button('Next', variant='outline') }}{% endcall %}

@@ -1,0 +1,13 @@
+{
+  "name": "april-ui-docs-rust",
+  "private": true,
+  "scripts": {
+    "test:browser": "playwright test",
+    "build": "tailwindcss -i resources/app.css -o public/examples.css --minify"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.62.1",
+    "tailwindcss": "4.0.9",
+    "@tailwindcss/cli": "4.0.9"
+  }
+}

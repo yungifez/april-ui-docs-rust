@@ -1,0 +1,5 @@
+{% from "april::bubble" import bubble %}
+{% from "april::bubble-group" import bubble_group %}
+{% from "april::bubble-reactions" import bubble_reactions %}
+{% set reactions %}{{ bubble_reactions('♥ 3') }}{% endset %}
+{% call bubble_group() %}{{ bubble('Have you tried April UI Rust?', variant='secondary') }}{{ bubble('Yes, it is coming together.', align='end', slots={'reactions':reactions}) }}{% endcall %}

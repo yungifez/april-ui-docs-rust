@@ -1,0 +1,7 @@
+{% from "april::data-table" import data_table %}
+{% from "april::data-table-row" import data_table_row %}
+{% from "april::data-table-head" import data_table_head %}
+{% from "april::data-table-cell" import data_table_cell %}
+{% set header %}{% call data_table_row() %}{{ data_table_head('Name') }}{{ data_table_head('Role') }}{% endcall %}{% endset %}
+{% set rows %}{% call data_table_row() %}{{ data_table_cell('Ada') }}{{ data_table_cell('Engineer') }}{% endcall %}{% endset %}
+{{ data_table(slots={'header':header,'body':rows}, caption='Team members') }}

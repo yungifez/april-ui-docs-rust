@@ -1,0 +1,7 @@
+{% from "april::combobox" import combobox %}
+{% from "april::combobox-option" import combobox_option %}
+{% call combobox(name='framework', placeholder='Choose a framework', slots={'empty':'No matching frameworks.'}) %}
+{{ combobox_option('Laravel', value='laravel') }}
+{{ combobox_option('Axum', value='axum') }}
+{{ combobox_option('Unavailable', value='none', disabled=true) }}
+{% endcall %}

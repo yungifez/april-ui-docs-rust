@@ -1,0 +1,8 @@
+{% from "april::command" import command %}
+{% from "april::command-item" import command_item %}
+{% from "april::command-group" import command_group %}
+{% from "april::command-separator" import command_separator %}
+{% from "april::command-shortcut" import command_shortcut %}
+{% set items %}{% call command_item(attrs={'data-value':'calendar'}) %}<span>Calendar</span>{{ command_shortcut('⌘K') }}{% endcall %}{{ command_item('Search', attrs={'data-value':'search'}) }}{{ command_separator() }}{{ command_item('Unavailable', disabled=true) }}{% endset %}
+{% set list %}{{ command_group(items, heading='Suggestions') }}{% endset %}
+{{ command(slots={'list':list}, label='Search commands', empty='No results found.', slot_attrs={'input':{'placeholder':'Search commands…'}}) }}

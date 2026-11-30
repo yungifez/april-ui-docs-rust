@@ -1,0 +1,13 @@
+{% from "april::context-menu" import context_menu %}
+{% from "april::context-menu-item" import context_menu_item %}
+{% from "april::context-menu-label" import context_menu_label %}
+{% from "april::context-menu-separator" import context_menu_separator %}
+{% from "april::button" import button %}
+{% set trigger %}{{ button('Right-click here', variant='outline') }}{% endset %}
+{% set content %}
+{{ context_menu_label('My account') }}
+{{ context_menu_item('Profile') }}
+{{ context_menu_separator() }}
+{{ context_menu_item('Sign out') }}
+{% endset %}
+{{ context_menu(slots={'trigger':trigger,'content':content}) }}

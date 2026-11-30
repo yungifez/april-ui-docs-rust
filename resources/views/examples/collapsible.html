@@ -1,0 +1,4 @@
+{% from "april::collapsible" import collapsible %}
+{% from "april::button" import button %}
+{% set trigger %}{{ button('Toggle details', variant='outline') }}{% endset %}
+{{ collapsible(slots={'trigger':trigger,'content':'These details can be expanded and collapsed.'}) }}

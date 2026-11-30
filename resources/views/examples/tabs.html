@@ -1,0 +1,6 @@
+{% from "april::tabs" import tabs %}
+{% from "april::tabs-trigger" import tabs_trigger %}
+{% from "april::tabs-content" import tabs_content %}
+{% set list %}{{ tabs_trigger('Account', value='account') }}{{ tabs_trigger('Security', value='security') }}{% endset %}
+{% set panels %}{{ tabs_content('Update your profile and display name.', value='account') }}{{ tabs_content('Manage your password and active sessions.', value='security') }}{% endset %}
+{{ tabs(panels, slots={'list':list}, defaultValue='account') }}

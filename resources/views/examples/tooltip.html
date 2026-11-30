@@ -1,0 +1,4 @@
+{% from "april::tooltip" import tooltip %}
+{% from "april::button" import button %}
+{% set trigger %}{{ button('Hover or focus me', variant='outline') }}{% endset %}
+{{ tooltip(slots={'trigger':trigger,'content':'A helpful hint'}, delayDuration=50) }}

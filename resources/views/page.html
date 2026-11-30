@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }} · April UI Rust</title>
+<script src="{{ vendor_asset('docs','theme.js') }}"></script>
+<link rel="stylesheet" href="{{ vendor_asset('docs','examples.css') }}">
+<link rel="stylesheet" href="{{ vendor_asset('docs','docs.css') }}">
+{% if has_editor %}<script defer src="{{ vendor_asset('april','editor.js') }}"></script>{% endif %}
+<script defer src="{{ vendor_asset('april','april.js') }}"></script>
+<script defer src="{{ vendor_asset('docs','docs.js') }}"></script>
+</head>
+<body class="docs-body">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="docs-topbar">
+<a class="wordmark" href="/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M16 2 30 28H2zm0 8L9 23h14z"/></svg><span>April UI <span class="rust-label">Rust</span></span></a>
+<div class="topbar-actions"><span class="version">Development · Laravel Rust 0.1.0</span><a href="/installation">Installation</a><button type="button" data-theme-toggle aria-label="Toggle dark mode">◐</button><button type="button" class="mobile-menu" data-menu-toggle aria-label="Toggle navigation" aria-expanded="false" aria-controls="docs-navigation">☰</button></div>
+</header>
+<div class="docs-layout">
+<aside class="docs-sidebar" id="docs-navigation">
+<label class="nav-search"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input id="component-search" type="search" placeholder="Find a component…" aria-label="Find a component"></label>
+<nav aria-label="Documentation"><a class="installation-link" href="/installation">Getting started</a><p class="nav-heading">Components <span>{{ components|length }}</span></p><div class="component-links">
+{% for name in components %}<a href="/components/{{ name }}" data-component-link {% if name == component_name %}aria-current="page"{% endif %}>{{ name|replace('-', ' ')|capitalize }}</a>{% endfor %}
+</div><p data-search-empty hidden>No matching components.</p></nav>
+<p class="sidebar-note">MiniJinja templates.<br>Alpine interactions.<br>Built for Laravel Rust.</p>
+</aside>
+<main id="main" class="docs-main">
+<div class="page-heading"><div class="breadcrumb"><a href="/">Components</a><span aria-hidden="true">/</span><span>{{ title }}</span></div><h1>{{ title }}</h1><p>{{ description }}</p></div>
+<section class="example-section" aria-labelledby="preview-title"><div class="section-bar"><h2 id="preview-title">Preview</h2><button type="button" data-reset>Reset example</button></div><div class="component-preview" data-preview>{% include 'docs::examples.' ~ component_name %}</div></section>
+<section class="code-section" aria-labelledby="usage-title"><div class="section-bar"><h2 id="usage-title">Usage</h2><button type="button" data-copy-code>Copy code</button></div><pre><code id="example-code">{{ example_code }}</code></pre><span class="sr-only" role="status" data-copy-status></span></section>
+<section class="api-section" aria-labelledby="api-title"><h2 id="api-title">Props and content</h2><p>Pass props as macro arguments. Use <code>attrs</code> for HTML attributes and caller blocks for composed content.</p>{% include 'docs::props' %}</section>
+<footer class="docs-footer"><span>April UI Rust</span><a href="/installation">Package setup and development</a></footer>
+</main>
+<aside class="page-index" aria-label="On this page"><p>On this page</p><a href="#preview-title">Preview</a><a href="#usage-title">Usage</a><a href="#api-title">Props and content</a><div class="testing-note">Try the controls.<br>Use Tab and arrow keys.<br>Switch between themes.</div></aside>
+</div>
+</body></html>
