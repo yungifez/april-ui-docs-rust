@@ -6,25 +6,25 @@
 <h2>Requirements</h2>
 <ul>
 <li>Rust 1.99 or later</li>
-<li>Laravel Rust 0.1.0 with the <code>minijinja</code> feature</li>
-<li>Node.js 22 or later to build the package assets</li>
+<li>Laravel Rust <code>=0.1.0</code> with the <code>minijinja</code> feature</li>
 </ul>
-<h2>1. Build the local package</h2>
-<p>The Rust package is not published yet. Keep your application and the <code>april-ui-rust</code> checkout in sibling directories. From the package directory, build the assets:</p>
-{% endraw %}{{ docs.code_block("installation-rust-build") }}{% raw %}
-<h2>2. Add the Cargo dependency</h2>
-<p>Add the local package to your application's <code>Cargo.toml</code>. Enable MiniJinja on your existing Laravel Rust dependency:</p>
+<p>The crate includes prebuilt styles and scripts. Node.js is required only to rebuild those assets.</p>
+<h2>1. Install from crates.io</h2>
+<p>Add the published crate to an existing Laravel Rust application:</p>
+{% endraw %}{{ docs.code_block("installation-rust-add") }}{% raw %}
+<p>Enable MiniJinja on your Laravel Rust dependency. The dependency entries are:</p>
 {% endraw %}{{ docs.code_block("installation-rust-cargo") }}{% raw %}
-<h2>3. Register the provider</h2>
+<p>Keep any other Laravel Rust features your application needs. No sibling checkout or npm build is required to use the published crate.</p>
+<h2>2. Register the provider</h2>
 <p>Add <code>AprilUi</code> to your application's provider list. Keep your existing routes and application configuration:</p>
 {% endraw %}{{ docs.code_block("installation-rust-provider") }}{% raw %}
 <p>The provider registers the <code>april</code> view namespace, component helpers, and package assets.</p>
-<h2>4. Load the styles and scripts</h2>
+<h2>3. Load the styles and scripts</h2>
 <p>Add these tags to your MiniJinja layout's <code>&lt;head&gt;</code>:</p>
 {% endraw %}{{ docs.code_block("installation-rust-layout") }}{% raw %}
 <p>The standalone script includes Alpine and its focus, collapse, and anchor plugins. Load it once. If your application already starts Alpine, use the ESM integration below.</p>
 <p>The package stylesheet includes the component styles and default theme. Use your application's Tailwind CSS 4 build for additional utility classes in your own templates. Import the package's <code>resources/theme.css</code> in that build and include your application views as a Tailwind source.</p>
-<h2>5. Render a component</h2>
+<h2>4. Render a component</h2>
 <p>Import April's macros in a MiniJinja view. Pass plain content as an argument, or use a native caller block for nested markup:</p>
 {% endraw %}{{ docs.code_block("installation-rust-component") }}{% raw %}
 <p>Pass HTML attributes through <code>attrs</code>. Tailwind class conflicts are resolved with the Rust <code>tw_merge</code> crate.</p>
@@ -37,12 +37,31 @@
 {% endraw %}{{ docs.code_block("installation-rust-editor") }}{% raw %}
 <p>TipTap stays out of the core JavaScript bundle.</p>
 <h2>Existing Alpine applications</h2>
-<p>Import <code>registerApril</code> from the package's <code>dist/april.esm.js</code> into your application bundle. Register Alpine's focus, collapse, and anchor plugins, call <code>registerApril(Alpine)</code>, and start Alpine once. If you use the editor, also import <code>editor</code> from <code>dist/editor.esm.js</code> and register it with <code>Alpine.data('editor', editor)</code> before starting Alpine.</p>
+<p>Use <code>april.esm.js</code> instead of the standalone script if your application already starts Alpine. Resolve its URL with <code>vendor_asset(&quot;april&quot;, &quot;april.esm.js&quot;)</code>, or copy it into your application bundle. Import <code>registerApril</code> from that ESM file. Register Alpine's focus, collapse, and anchor plugins, call <code>registerApril(Alpine)</code>, and start Alpine once. If you use the editor, also import <code>editor</code> from <code>dist/editor.esm.js</code> and register it with <code>Alpine.data('editor', editor)</code> before starting Alpine.</p>
+<h2>Build from a local checkout</h2>
+<p>Use a local checkout when you change component templates or rebuild the package assets. Keep the application and library in sibling directories:</p>
+{% endraw %}{{ docs.code_block("installation-rust-clone") }}{% raw %}
+<p>For local development, replace the registry dependency with a path dependency:</p>
+{% endraw %}{{ docs.code_block("installation-rust-path") }}{% raw %}
+<p>Rebuild package assets after changing JavaScript or styles. Restart your application after changing Rust or embedded views.</p>
 <h2>Run this documentation site</h2>
 <p>Keep <code>april-ui-docs-rust</code> beside <code>april-ui-rust</code>. From the docs checkout:</p>
 {% endraw %}{{ docs.code_block("installation-rust-docs") }}{% raw %}
 <p>Copy <code>.env.example</code> only when you do not already have a <code>.env</code> file. Open <a href="http://127.0.0.1:8788">http://127.0.0.1:8788</a> to test the live components.</p>
-<h2>Current scope</h2>
-<p>There is no Rust starter kit yet. The Blade and Livewire starter kits belong to the original PHP package. Livewire integration, PHP Artisan commands, and the PHP package's MCP server are not part of this port.</p>
+<h2>Status and limitations</h2>
+<ul>
+<li><strong>Early POC:</strong> the API can change as Laravel Rust develops. Compatibility with later framework versions is not established.</li>
+<li><strong>Pinned framework:</strong> this release requires Laravel Rust <code>=0.1.0</code>, its <code>minijinja</code> feature, and Rust 1.99 or later.</li>
+<li><strong>JavaScript interactions:</strong> Rust renders the templates. Alpine.js handles browser state, keyboard controls, and interactive behavior.</li>
+<li><strong>No Livewire integration:</strong> the PHP package's Livewire bindings and server-side data-table adapter are not supported.</li>
+<li><strong>Native MiniJinja API:</strong> use macros, caller blocks, and direct content arguments. Blade tags and named slots are not available.</li>
+<li><strong>No PHP tooling or Rust starter kit:</strong> Artisan publishing, update, doctor, and MCP commands belong to the PHP package.</li>
+<li><strong>Application integration:</strong> connect server validation and data loading yourself. Pass validation text through <code>input_group(message=...)</code>.</li>
+<li><strong>Tailwind scope:</strong> the prebuilt stylesheet covers package components. Compile additional application utilities with your own Tailwind CSS 4 build.</li>
+<li><strong>Class merging:</strong> the Rust <code>tw_merge</code> crate resolves utility conflicts. PHP <code>tailwind_merge</code> configuration is not supported.</li>
+<li><strong>Port coverage:</strong> 109 templates are included. This does not guarantee complete API or visual parity with every PHP component and integration.</li>
+</ul>
+<p>The port has automated render and browser checks. Treat this release as a POC to evaluate and iterate on.
+This is an independent port, not an official Laravel package.</p>
 {% endraw %}
 {% endblock %}

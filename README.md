@@ -1,11 +1,33 @@
 # April UI Rust docs
 
-Local documentation and live component previews for April UI Rust.
+Documentation and live component previews for April UI Rust.
+
+[Live docs](https://yungifez.github.io/april-ui-docs-rust/) · [Published crate](https://crates.io/crates/april-ui-rust) · [Installation guide](https://yungifez.github.io/april-ui-docs-rust/docs/1.x/installation/)
 The root opens the button documentation. There is no marketing home page.
 
-## Run
+## Install the library
 
-Keep this repository beside `../april-ui-rust`.
+To use April UI Rust in an application, install the published crate:
+
+```sh
+cargo add april-ui-rust@0.1.0
+```
+
+Register its provider and load its prebuilt assets as shown in the installation guide.
+You do not need a local library checkout or Node.js to use those assets.
+
+## Status and limitations
+
+Version 0.1.0 is an early POC, pinned to Laravel Rust 0.1.0 and Rust 1.99 or later.
+It uses MiniJinja macros and Alpine.js interactions. It does not support Blade tags, named slots, Livewire, or PHP tooling.
+There is no Rust starter kit. Connect server validation and data loading in your application.
+Compile application-specific utility classes with your own Tailwind CSS 4 build.
+See the [library README](https://github.com/yungifez/april-ui-rust#status-and-limitations) for the full scope and limitations.
+
+## Run the docs locally
+
+This repository uses a Cargo path dependency so the previews follow the local library checkout.
+Keep `april-ui-docs-rust` beside `april-ui-rust`. Use Node.js 22 or later to rebuild the docs and package assets.
 
 ```sh
 cd ../april-ui-rust
@@ -25,7 +47,7 @@ The docs use the real Rust package through a Cargo path dependency.
 Restart the server after changing templates or examples. Rebuild library assets after changing JavaScript. Run `npm run build` here after changing styles or example classes.
 The app uses normal Laravel Rust configuration. Keep `.env` local and set `APP_DEBUG=false` on a public server.
 
-Each component page includes a live preview, the exact example source, and a props table.
+Component pages include live previews and their MiniJinja source, with usage and API details where available.
 Helper components appear in their parent context. The editor bundle loads only on the editor page.
 
 ## Check
