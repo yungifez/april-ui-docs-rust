@@ -47,7 +47,7 @@ jobs:
           done
           npx playwright install --with-deps chromium
           npm run test:browser
-          EXPORT_BASE=/april-ui-docs-rust npm run export:static
+          npm run export:static
         working-directory: april-ui-docs-rust
         env:
           APP_DEBUG: 'false'

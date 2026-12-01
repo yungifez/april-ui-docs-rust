@@ -2,7 +2,7 @@
 
 Documentation and live component previews for April UI Rust.
 
-[Live docs](https://yungifez.github.io/april-ui-docs-rust/) · [Published crate](https://crates.io/crates/april-ui-rust) · [Installation guide](https://yungifez.github.io/april-ui-docs-rust/docs/1.x/installation/)
+[Live docs](https://rust.aprilui.dev/) · [Published crate](https://crates.io/crates/april-ui-rust) · [Installation guide](https://rust.aprilui.dev/docs/1.x/installation/)
 The root opens the button documentation. There is no marketing home page.
 
 ## Install the library
@@ -80,12 +80,13 @@ Templates, JavaScript, and CSS are embedded in the binary when built with debug 
 The Docs workflow builds both packages, checks the live previews, and exports the
 Rust-rendered HTML to GitHub Pages. Alpine provides the browser interactions.
 Enable GitHub Pages with **GitHub Actions** as the build source.
+The custom domain is `rust.aprilui.dev`; its DNS CNAME points to `yungifez.github.io`.
 
 To export a running local site:
 
 ```sh
-EXPORT_BASE=/april-ui-docs-rust npm run export:static
+npm run export:static
 ```
 
-The `site/` directory contains the pages and assets. Use an empty `EXPORT_BASE`
-when serving the export at a domain root.
+The `site/` directory contains the pages and assets. The export uses domain-root paths by default.
+Set `EXPORT_BASE=/april-ui-docs-rust` only when serving without the custom domain at the GitHub project URL.
