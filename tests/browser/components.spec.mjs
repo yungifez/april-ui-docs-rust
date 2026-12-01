@@ -5,7 +5,7 @@ for (const record of pages) {
     test(`documentation: ${record.title}`, async ({ page }) => {
         const errors = [];
         page.on('pageerror', error => errors.push(error.message));
-        const response = await page.goto(`/docs/1.x/${record.slug}`, { waitUntil:'domcontentloaded' });
+        const response = await page.goto(`/docs/0.1.0/${record.slug}`, { waitUntil:'domcontentloaded' });
         expect(response.status()).toBe(200);
         await expect(page.getByRole('heading', { level:1, name:record.title, exact:true })).toBeVisible();
         await page.waitForFunction(() => window.Alpine?.version);

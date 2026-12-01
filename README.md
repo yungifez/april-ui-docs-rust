@@ -2,7 +2,7 @@
 
 Documentation and live component previews for April UI Rust.
 
-[Live docs](https://rust.aprilui.dev/) · [Published crate](https://crates.io/crates/april-ui-rust) · [Installation guide](https://rust.aprilui.dev/docs/1.x/installation/)
+[Live docs](https://rust.aprilui.dev/) · [Published crate](https://crates.io/crates/april-ui-rust) · [Installation guide](https://rust.aprilui.dev/docs/0.1.0/installation/)
 The root opens the button documentation. There is no marketing home page.
 
 ## Install the library

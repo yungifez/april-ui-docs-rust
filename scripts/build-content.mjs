@@ -59,6 +59,6 @@ for (const page of source.pages) {
 await fs.writeFile('resources/content/pages.json', JSON.stringify(metadata, null, 2) + '\n');
 await fs.writeFile('resources/content/code.json', JSON.stringify(codes) + '\n');
 await fs.writeFile('resources/content/highlights.json', JSON.stringify(highlights) + '\n');
-await fs.writeFile('public/docs-search.json', JSON.stringify(metadata.map(page => ({ title:page.title, description:page.description, url:'/docs/1.x/' + page.slug, search:page.title+' '+page.description }))) + '\n');
+await fs.writeFile('public/docs-search.json', JSON.stringify(metadata.map(page => ({ title:page.title, description:page.description, url:'/docs/0.1.0/' + page.slug, search:page.title+' '+page.description }))) + '\n');
 highlighter.dispose();
 console.log(`Built ${metadata.length} documentation pages and ${Object.keys(codes).length} code examples.`);

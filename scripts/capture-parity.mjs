@@ -10,12 +10,12 @@ const summary=[];
 try {
     for (const width of [1440,390]) {
         for (const theme of ['light','dark']) {
-            for (const [label,base] of [['reference',reference],['rust',target]]) {
+            for (const [label,base,version] of [['reference',reference,process.env.REFERENCE_VERSION || '1.x'],['rust',target,process.env.TARGET_VERSION || '0.1.0']]) {
                 const context = await browser.newContext({viewport:{width,height:width===390?844:1000},deviceScaleFactor:2});
                 await context.addInitScript(theme => localStorage.setItem('theme',theme), theme);
                 const page = await context.newPage();
                 for (const name of names) {
-                    const response=await page.goto(`${base}/docs/1.x/components/${name}`,{waitUntil:'domcontentloaded'});
+                    const response=await page.goto(`${base}/docs/${version}/components/${name}`,{waitUntil:'domcontentloaded'});
                     if (response.status()!==200) throw new Error(`${label}/${name}: HTTP ${response.status()}`);
                     await page.waitForFunction(() => window.Alpine?.version);
                     await page.evaluate(() => document.fonts.ready);

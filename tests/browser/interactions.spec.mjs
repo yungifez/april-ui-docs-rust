@@ -131,7 +131,7 @@ test('sidebar collapses and expands', async ({page}) => {
 
 test('copy button copies the exact rendered source', async ({page,context}) => {
     await context.grantPermissions(['clipboard-read','clipboard-write']);
-    await page.goto('/docs/1.x/components/button');
+    await page.goto('/docs/0.1.0/components/button');
     const preview=page.locator('[data-preview]').first();
     const button=preview.getByRole('button',{name:'Copy',exact:true});
     const source=await button.getAttribute('value');
@@ -140,7 +140,7 @@ test('copy button copies the exact rendered source', async ({page,context}) => {
 });
 
 test('docs fit mobile and desktop in both themes', async ({page}) => {
-    await page.goto('/docs/1.x/components/button');
+    await page.goto('/docs/0.1.0/components/button');
     for(const [width,height] of [[1440,1000],[390,844]]) {
         await page.setViewportSize({width,height});
         for(const theme of ['light','dark']) {
@@ -157,7 +157,7 @@ test('documentation search opens and navigates to a result', async ({page}) => {
     await expect(dialog).toBeVisible();
     await dialog.getByRole('combobox').fill('Calendar');
     await dialog.getByRole('option',{name:/Calendar/}).first().click();
-    await expect(page).toHaveURL(/\/docs\/1.x\/components\/calendar\/?$/);
+    await expect(page).toHaveURL(/\/docs\/0\.1\.0\/components\/calendar\/?$/);
 });
 
 test('theme selection persists after navigation', async ({page}) => {
@@ -165,7 +165,7 @@ test('theme selection persists after navigation', async ({page}) => {
     await page.getByRole('button',{name:'open theme selection',exact:true}).click();
     await page.getByRole('menuitem',{name:'Select dark theme',exact:true}).click();
     await expect(page.locator('html')).toHaveClass(/dark/);
-    await page.goto('/docs/1.x/components/card');
+    await page.goto('/docs/0.1.0/components/card');
     await expect(page.locator('html')).toHaveClass(/dark/);
 });
 
@@ -177,5 +177,5 @@ test('mobile menu links to Rust documentation and original examples', async ({pa
     await expect(menu).toBeVisible();
     await expect(menu.getByRole('link',{name:'Examples',exact:true})).toHaveAttribute('href','https://aprilui.dev/examples');
     await menu.getByRole('link',{name:'Components',exact:true}).click();
-    await expect(page).toHaveURL(/\/docs\/1.x\/components\/accordion\/?$/);
+    await expect(page).toHaveURL(/\/docs\/0\.1\.0\/components\/accordion\/?$/);
 });

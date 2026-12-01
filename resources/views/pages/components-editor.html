@@ -3,7 +3,7 @@
 {% import "docs::helpers" as docs %}
 {% block content %}
 {{ docs.preview("editor-demo") }}{% raw %}
-<p>Load <code>editor.js</code> before <code>april.js</code> with deferred script tags in the layout that renders the editor. Use <code>vendor_asset(&quot;april&quot;, &quot;editor.js&quot;)</code> and <code>vendor_asset(&quot;april&quot;, &quot;april.js&quot;)</code> for their URLs. See the <a href="/docs/1.x/installation">installation guide</a>. The editor bundle is optional so
+<p>Load <code>editor.js</code> before <code>april.js</code> with deferred script tags in the layout that renders the editor. Use <code>vendor_asset(&quot;april&quot;, &quot;editor.js&quot;)</code> and <code>vendor_asset(&quot;april&quot;, &quot;april.js&quot;)</code> for their URLs. See the <a href="/docs/0.1.0/installation">installation guide</a>. The editor bundle is optional so
 pages that do not use <code>april.editor()</code> do not load TipTap.</p>
 <h2>Usage</h2>
 <p>The editor stores HTML. Use <code>name</code> for native form submission. Use <code>attrs={&quot;x-model&quot;: &quot;content&quot;}</code> for an Alpine-controlled value. It dispatches <code>value-change</code> with the updated HTML; the existing <code>input</code> and <code>change</code> events remain available.</p>

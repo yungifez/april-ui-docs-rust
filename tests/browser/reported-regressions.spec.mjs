@@ -43,7 +43,7 @@ test('accordion item IDs are unique and point to their own regions', async ({pag
 });
 
 test('docs title identifies the Rust library', async ({page}) => {
-    await page.goto('/docs/1.x/components/dropdown-menu');
+    await page.goto('/docs/0.1.0/components/dropdown-menu');
     await expect(page).toHaveTitle('Dropdown Menu | April UI Rust');
     await expect(page.locator('header').getByText('April UI Rust', {exact:true})).toBeVisible();
 });

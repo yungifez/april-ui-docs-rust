@@ -8,7 +8,7 @@ await fs.rm(output, {recursive:true, force:true});
 await fs.mkdir(output, {recursive:true});
 const pages = JSON.parse(await fs.readFile('resources/content/pages.json','utf8'));
 const codes = JSON.parse(await fs.readFile('resources/content/code.json','utf8'));
-const routes = new Set(['/', '/docs', '/docs/1.x', '/installation', ...pages.map(p=>`/docs/1.x/${p.slug}`.replace(/\/$/,'')), ...Object.keys(codes).filter(n=>!n.startsWith('block-')&&!n.startsWith('installation-')).map(n=>`/previews/${n}`)]);
+const routes = new Set(['/', '/docs', '/docs/0.1.0', '/installation', ...pages.map(p=>`/docs/0.1.0/${p.slug}`.replace(/\/$/,'')), ...Object.keys(codes).filter(n=>!n.startsWith('block-')&&!n.startsWith('installation-')).map(n=>`/previews/${n}`)]);
 for (const route of routes) {
     const response = await fetch(origin+route);
     if (!response.ok) throw new Error(`${route}: HTTP ${response.status}`);

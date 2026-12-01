@@ -41,7 +41,7 @@ fn data(slug: &str, title: &str, description: &str) -> Value {
         .iter()
         .flat_map(|group| group["links"].as_array().expect("group links"))
         .collect();
-    let search: Vec<Value> = pages().iter().map(|page| json!({"title":page["title"], "description":page["description"], "url":format!("/docs/1.x/{}", page["slug"].as_str().unwrap_or(""))})).collect();
+    let search: Vec<Value> = pages().iter().map(|page| json!({"title":page["title"], "description":page["description"], "url":format!("/docs/0.1.0/{}", page["slug"].as_str().unwrap_or(""))})).collect();
     let dates: serde_json::Map<String, Value> = [-365, -30, -10, -1, 0, 1, 7, 10, 14, 30, 365]
         .into_iter()
         .map(|days| {
@@ -51,7 +51,7 @@ fn data(slug: &str, title: &str, description: &str) -> Value {
             )
         })
         .collect();
-    json!({"title":title,"description":description,"groups":*GROUPS,"links":links,"searchIndex":search,"docsVersion":"1.x", "current_path":format!("/docs/1.x/{slug}"),"dates":dates,"has_editor":slug=="components/editor"})
+    json!({"title":title,"description":description,"groups":*GROUPS,"links":links,"searchIndex":search,"docsVersion":"0.1.0", "current_path":format!("/docs/0.1.0/{slug}"),"dates":dates,"has_editor":slug=="components/editor"})
 }
 
 pub fn page(slug: &str) -> View {
@@ -119,14 +119,14 @@ pub fn builder() -> ApplicationBuilder {
             routing.web(|route| {
                 route.get("/", || async { page("components/button") });
                 route.get("/docs", || async { page("") });
-                route.get("/docs/1.x", || async { page("") });
+                route.get("/docs/0.1.0", || async { page("") });
                 route.get("/installation", || async { page("installation") });
                 for record in pages() {
                     let slug = record["slug"].as_str().expect("page slug").to_owned();
                     if slug.is_empty() {
                         continue;
                     }
-                    route.get(&format!("/docs/1.x/{slug}"), move || {
+                    route.get(&format!("/docs/0.1.0/{slug}"), move || {
                         let slug = slug.clone();
                         async move { page(&slug) }
                     });
